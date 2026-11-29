@@ -130,9 +130,8 @@ For a page that shows the color, the [JavaScript widgets](integrations.md) are t
 
 {{libraries.perl.repo}}
 
-Copy `CheerLights/API.pm` from the repository into your project's `lib/` folder.
-Install its two dependencies, plus HTTPS support for the feed, with `cpanm LWP::UserAgent LWP::Protocol::https JSON`.
-The CPAN release, 1.00, installs no module file, so `cpanm CheerLights::API` reports success but `use CheerLights::API` fails.
+Install it from CPAN with `cpanm CheerLights::API`, which also installs HTTPS support for the feed.
+Use version {{libraries.perl.version}} or later: 1.00 installed no module file, so `use CheerLights::API` failed after a successful install.
 
 ```perl
 use CheerLights::API qw(get_current_color get_color_history hex_to_rgb);

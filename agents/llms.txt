@@ -68,7 +68,7 @@ The palette in order, with the ink that reads on each: [colors.json](https://raw
 - [MATLAB package](https://github.com/cheerlights/cheerlights-matlab-package): `mpminstall("cheerlights.mltbx", Prompt=false)` with `cheerlights.mltbx` from the latest release, version 1.0.0.
 - [Arduino library](https://github.com/cheerlights/cheerlights-arduino-library): `CheerLights` in the Arduino Library Manager, version 1.0.5; on microcontrollers, Wi-Fi Arduino boards, the ESP8266, and the ESP32.
 - [JavaScript library](https://github.com/cheerlights/cheerlights-javascript): a `<script>` tag from jsDelivr (no npm package), version 1.0.0.
-- [Perl module](https://github.com/cheerlights/cheerlights-perl-module): copy `CheerLights/API.pm` from the repository into your `lib/` folder (the CPAN release 1.00 installs no module file), version 1.00.
+- [Perl module](https://github.com/cheerlights/cheerlights-perl-module): `cpanm CheerLights::API`, version 1.01.
 - [ESP32 firmware](https://github.com/cheerlights/cheerlights-esp32): an ESP32 light that follows the color over Wi-Fi or Bluetooth, installed from the browser (https://cheerlights.github.io/cheerlights-esp32/).
 - [Home Assistant integration](https://github.com/cheerlights/cheerlights-home-assistant): the color as a sensor, a Follow switch for your lights, and CheerLights ESP32 lights as devices (https://cheerlights.com/cheerlights-home-assistant/).
 - [MCP server](https://github.com/cheerlights/cheerlights-mcp): the code behind `uvx cheerlights-mcp`, with the full tool reference (https://pypi.org/project/cheerlights-mcp/).

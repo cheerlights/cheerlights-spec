@@ -7,15 +7,15 @@ They are meant to offer the same features under each language's own names, and t
 
 | | Rust crate | Python package | MATLAB package | Arduino library | JavaScript library | Perl module |
 |---|---|---|---|---|---|---|
-| Package | [crates.io `cheerlights`](https://crates.io/crates/cheerlights) 0.1.0 | [pypi `cheerlights-api`](https://pypi.org/project/cheerlights-api/) 0.2.0 | [GitHub release](https://github.com/cheerlights/cheerlights-matlab-package/releases/latest) 1.0.0 | [GitHub release](https://github.com/cheerlights/cheerlights-arduino-library/releases/latest) 1.0.5 | [GitHub release](https://github.com/cheerlights/cheerlights-javascript/releases/latest) 1.0.0 | [cpan `CheerLights::API`](https://metacpan.org/pod/CheerLights::API) 1.00 |
+| Package | [crates.io `cheerlights`](https://crates.io/crates/cheerlights) 0.1.0 | [pypi `cheerlights-api`](https://pypi.org/project/cheerlights-api/) 0.2.0 | [GitHub release](https://github.com/cheerlights/cheerlights-matlab-package/releases/latest) 1.0.0 | [GitHub release](https://github.com/cheerlights/cheerlights-arduino-library/releases/latest) 1.0.5 | [GitHub release](https://github.com/cheerlights/cheerlights-javascript/releases/latest) 1.0.0 | [cpan `CheerLights::API`](https://metacpan.org/pod/CheerLights::API) 1.01 |
 | Current color | yes | yes | yes | yes | name and HEX, by callback | yes |
 | History | yes | times as text | yes | no | no | yes |
 | Palette | yes | name and HEX | HEX and RGB | no | no | name to HEX, with green as `#00FF00` |
 | Name and HEX helpers | yes | yes | yes | RGB and HSV of the current color, with green as `0x00FF00` | no | HEX to RGB, and a name check that also accepts `warmwhite` |
 | Sentence rule | yes | no | no | no | no | no |
 | Live changes | yes | no | `watch` polls every 15 seconds or more | no | no | no |
-| Timeouts and errors | yes | yes | yes | a timeout; a failed read keeps the last color | no | warns and returns nothing, with LWP's default timeout |
-| Weekly live CI | yes | no | no | no | no | no |
+| Timeouts and errors | yes | yes | yes | a timeout; a failed read keeps the last color | no | a 10 second timeout, then a warning and nothing returned for any failure |
+| Weekly live CI | yes | no | no | no | no | the live feed weekly, not the spec files |
 | Microcontrollers | a `no_std` core, built in CI for the ESP32, ESP32-S3, ESP32-C3, RP2350, and RP2040 | no | no | Wi-Fi Arduino boards, the ESP8266, and the ESP32 | no | no |
 
 The shared features:
@@ -148,9 +148,8 @@ For a page that shows the color, the [JavaScript widgets](integrations.md) are t
 
 https://github.com/cheerlights/cheerlights-perl-module
 
-Copy `CheerLights/API.pm` from the repository into your project's `lib/` folder.
-Install its two dependencies, plus HTTPS support for the feed, with `cpanm LWP::UserAgent LWP::Protocol::https JSON`.
-The CPAN release, 1.00, installs no module file, so `cpanm CheerLights::API` reports success but `use CheerLights::API` fails.
+Install it from CPAN with `cpanm CheerLights::API`, which also installs HTTPS support for the feed.
+Use version 1.01 or later: 1.00 installed no module file, so `use CheerLights::API` failed after a successful install.
 
 ```perl
 use CheerLights::API qw(get_current_color get_color_history hex_to_rgb);

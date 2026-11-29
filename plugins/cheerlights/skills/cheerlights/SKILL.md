@@ -56,7 +56,7 @@ Old entries are not uniform: before 2015 `field2` is empty, and some 2017 HEX va
 - MATLAB: the [MATLAB package](https://github.com/cheerlights/cheerlights-matlab-package), `mpminstall("cheerlights.mltbx", Prompt=false)` with `cheerlights.mltbx` from the latest release.
 - C++ (Arduino): the [Arduino library](https://github.com/cheerlights/cheerlights-arduino-library), `CheerLights` in the Arduino Library Manager; on microcontrollers, Wi-Fi Arduino boards, the ESP8266, and the ESP32.
 - JavaScript: the [JavaScript library](https://github.com/cheerlights/cheerlights-javascript), a `<script>` tag from jsDelivr (no npm package).
-- Perl: the [Perl module](https://github.com/cheerlights/cheerlights-perl-module), copy `CheerLights/API.pm` from the repository into your `lib/` folder (the CPAN release 1.00 installs no module file).
+- Perl: the [Perl module](https://github.com/cheerlights/cheerlights-perl-module), `cpanm CheerLights::API`.
 
 The [libraries guide](references/libraries.md) compares what each one covers.
 For a new library or app, copy `colors.json` and `message-vectors.json` from the [CheerLights spec](https://github.com/cheerlights/cheerlights-spec) into its tests, and fail CI when a copy differs from the spec repository.
