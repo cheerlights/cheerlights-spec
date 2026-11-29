@@ -66,7 +66,7 @@ It builds for the ESP32-C3 (`riscv32imc-unknown-none-elf`), the RP2350 (`thumbv8
 
 ```toml
 [dependencies]
-cheerlights = { version = "0.1.1", default-features = false }
+cheerlights = { version = "0.1.2", default-features = false }
 ```
 
 The board brings its own Wi-Fi and its own HTTP or MQTT client; the crate parses what they receive:

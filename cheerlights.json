@@ -75,7 +75,7 @@
       "language": "Rust",
       "repo": "https://github.com/cheerlights/cheerlights-rust-crate",
       "registry": { "kind": "crates.io", "package": "cheerlights", "url": "https://crates.io/crates/cheerlights" },
-      "version": "0.1.1",
+      "version": "0.1.2",
       "install": "`cargo add cheerlights`",
       "docs": "https://docs.rs/cheerlights",
       "microcontroller": "a `no_std` core, built in CI for the ESP32, ESP32-S3, ESP32-C3, RP2350, and RP2040",

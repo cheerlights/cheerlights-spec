@@ -7,7 +7,7 @@ They are meant to offer the same features under each language's own names, and t
 
 | | Rust crate | Python package | MATLAB package | Arduino library | JavaScript library | Perl module |
 |---|---|---|---|---|---|---|
-| Package | [crates.io `cheerlights`](https://crates.io/crates/cheerlights) 0.1.1 | [pypi `cheerlights-api`](https://pypi.org/project/cheerlights-api/) 0.2.0 | [GitHub release](https://github.com/cheerlights/cheerlights-matlab-package/releases/latest) 1.0.0 | [GitHub release](https://github.com/cheerlights/cheerlights-arduino-library/releases/latest) 1.0.5 | [GitHub release](https://github.com/cheerlights/cheerlights-javascript/releases/latest) 1.0.0 | [cpan `CheerLights::API`](https://metacpan.org/pod/CheerLights::API) 1.01 |
+| Package | [crates.io `cheerlights`](https://crates.io/crates/cheerlights) 0.1.2 | [pypi `cheerlights-api`](https://pypi.org/project/cheerlights-api/) 0.2.0 | [GitHub release](https://github.com/cheerlights/cheerlights-matlab-package/releases/latest) 1.0.0 | [GitHub release](https://github.com/cheerlights/cheerlights-arduino-library/releases/latest) 1.0.5 | [GitHub release](https://github.com/cheerlights/cheerlights-javascript/releases/latest) 1.0.0 | [cpan `CheerLights::API`](https://metacpan.org/pod/CheerLights::API) 1.01 |
 | Current color | yes | yes | yes | yes | name and HEX, by callback | yes |
 | History | yes | times as text | yes | no | no | yes |
 | Palette | yes | name and HEX | HEX and RGB | no | no | name to HEX, with green as `#00FF00` |
