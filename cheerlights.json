@@ -190,8 +190,10 @@
       "id": "pixel-font",
       "name": "CheerLights Pixel Font",
       "repo": "https://github.com/cheerlights/cheerlights-pixel-font",
+      "registry": { "kind": "pypi", "package": "cheerlights-pixel-font", "url": "https://pypi.org/project/cheerlights-pixel-font/" },
+      "version": "1.0.0",
       "url": "https://github.com/cheerlights/cheerlights-pixel-font",
-      "about": "a 5 by 7 pixel font for LED matrices, small screens, and terminals, as a C header for Arduino and ESP32, a MicroPython module, a BDF font for CircuitPython, a Python package (`pip install git+https://github.com/cheerlights/cheerlights-pixel-font`), and TrueType and web fonts"
+      "about": "a 5 by 7 pixel font for LED matrices, small screens, and terminals, as a C header for Arduino and ESP32, a MicroPython module, a BDF font for CircuitPython, a Python package (`pip install cheerlights-pixel-font`), and TrueType and web fonts"
     },
     {
       "id": "wled-esp32-c3",
@@ -214,7 +216,8 @@
     { "repo": "https://github.com/cheerlights/cheerlights-matrix", "reason": "empty, no README" },
     { "repo": "https://github.com/cheerlights/cheerlights-websocket-widgets", "reason": "a 2022 demo; the JavaScript widgets replace it" },
     { "repo": "https://github.com/cheerlights/cheerlights-discord-bot", "reason": "a bot that sets the color; left out for now (Hans, 2026-11-29)" },
-    { "repo": "https://github.com/cheerlights/cheerlights-telegram", "reason": "a bot that sets the color; left out for now (Hans, 2026-11-29)" }
+    { "repo": "https://github.com/cheerlights/cheerlights-telegram", "reason": "a bot that sets the color; left out for now (Hans, 2026-11-29)" },
+    { "repo": "https://github.com/cheerlights/cheerlights-live", "reason": "the live color as JSON at wss.cheerlights.com, launched 2026-11-29; added to the projects and feeds when Hans announces it" }
   ],
   "agents": {
     "mcp": {
