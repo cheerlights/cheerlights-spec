@@ -1,0 +1,15 @@
+{
+  "name": "cheerlights",
+  "description": "CheerLights for coding agents: how to build lights, apps, and libraries that follow the CheerLights color.",
+  "owner": {
+    "name": "CheerLights",
+    "url": "https://cheerlights.com"
+  },
+  "plugins": [
+    {
+      "name": "cheerlights",
+      "source": "./plugins/cheerlights",
+      "description": "A skill with the CheerLights feeds, MQTT topics, palette, sentence rule, libraries, and build guides, plus the hosted CheerLights MCP server."
+    }
+  ]
+}

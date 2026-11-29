@@ -1,0 +1,15 @@
+{
+  "name": "cheerlights",
+  "version": "1.0.0",
+  "displayName": "CheerLights",
+  "description": "A skill with the CheerLights feeds, MQTT topics, palette, sentence rule, libraries, and build guides, plus the hosted CheerLights MCP server.",
+  "author": {
+    "name": "CheerLights",
+    "url": "https://cheerlights.com"
+  },
+  "homepage": "https://cheerlights.com",
+  "repository": "https://github.com/cheerlights/cheerlights-spec",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://cheerlights.com/mcp-privacy/",
+  "keywords": ["cheerlights", "iot", "mqtt", "esp32", "led", "wled", "arduino", "thingspeak"]
+}

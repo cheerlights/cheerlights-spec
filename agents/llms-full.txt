@@ -1,0 +1,594 @@
+# CheerLights
+
+> CheerLights is a global network of lights that all show the same color. Anyone sets the color on the CheerLights Discord or by posting on Bluesky, and the current color is published to ThingSpeak, Adafruit IO, and an MQTT broker. Reading the color is free and needs no key. Started in 2011 by Hans Scharler as a "Hello, World" for learning IoT.
+
+This file is the long form of https://cheerlights.com/llms.txt: how CheerLights works, every feed, how the color is set, how to build with it, and every guide, as plain text.
+The short form, with links only, is https://cheerlights.com/llms.txt.
+
+## What is CheerLights?
+
+CheerLights is a free IoT project for beginners and makers: a global network of lights that all show the same color, and anyone can change that color.
+Hans Scharler started it in 2011 (https://cheerlights.com/the-cheerlights-origin-story/).
+Reading the color is free and needs no account or key, so any light, screen, or program that can load a web address or subscribe to MQTT can follow it.
+
+How it works: the CheerLights service listens for colors on Discord and Bluesky.
+When someone sets one of the eleven colors, the service updates ThingSpeak channel 1417, the cheerlights feeds on Adafruit IO, and the CheerLights MQTT broker.
+Devices and apps read or subscribe to any of them and show the latest color, usually within a second or two of the change.
+
+## CheerLights feeds
+
+The color has two forms: a name (for example `red`) and a HEX value (for example `#ff0000`), sent in lowercase.
+All feeds carry the same color at the same time.
+For real-time updates, subscribe over MQTT instead of polling.
+
+### ThingSpeak
+
+ThingSpeak channel 1417 (https://thingspeak.com/channels/1417) keeps the color name in `field1` and the HEX value in `field2`.
+
+```
+curl https://api.thingspeak.com/channels/1417/feeds/last.json
+{"created_at":"2026-11-28T01:43:19Z","entry_id":1068257,"field1":"magenta","field2":"#ff00ff"}
+```
+
+- Color name: https://api.thingspeak.com/channels/1417/field/1/last.txt (also `.json` and `.xml`)
+- HEX value: https://api.thingspeak.com/channels/1417/field/2/last.txt (also `.json` and `.xml`)
+- Both, with the time: https://api.thingspeak.com/channels/1417/feeds/last.json
+- History, every change with its time: https://api.thingspeak.com/channels/1417/feeds.json (also `.xml`); add `?results=N` for up to 8000 entries, oldest first.
+
+In the history, entries from before 2015 have no `field2`, and some 2017 HEX values are uppercase.
+
+### Adafruit IO
+
+User `cheerlights`, feeds `color` and `hex`:
+
+- Web: https://io.adafruit.com/cheerlights/feeds/color and https://io.adafruit.com/cheerlights/feeds/hex
+- HTTP: https://io.adafruit.com/api/v2/cheerlights/feeds/color/data and https://io.adafruit.com/api/v2/cheerlights/feeds/hex/data
+- MQTT topics on Adafruit IO, with your own Adafruit IO username and key: `cheerlights/feeds/color` and `cheerlights/feeds/hex` (the CheerLights broker below needs no login)
+
+### MQTT
+
+Broker `mqtt.cheerlights.com`, port 1883, no username or password.
+MQTT over WebSocket: the same host, port 9001 (`ws://`, without TLS).
+Each topic holds a retained message with the current value, so a new subscriber gets the color as soon as it connects.
+
+- `color`: the color name
+- `colour`: the color name, same as `color`
+- `hex`: the HEX value
+- `wled/col`: the HEX value, for WLED devices
+- `wled/color/set`: the HEX value, for WLED devices
+- `cheerlights`: the color name (the original topic, still published)
+- `cheerlightsRGB`: the HEX value (the original topic, still published)
+
+### Colors
+
+The color is always one of these eleven:
+red (#ff0000), green (#008000), blue (#0000ff), cyan (#00ffff), white (#ffffff), oldlace (#fdf5e6), purple (#800080), magenta (#ff00ff), yellow (#ffff00), orange (#ffa500), pink (#ffc0cb).
+
+The palette in order, with the ink that reads on each, is [`colors.json`](https://raw.githubusercontent.com/cheerlights/cheerlights-spec/main/colors.json).
+
+### Change the color
+
+The two main ways to set the color are the `/cheerlights` command on the CheerLights Discord and a post on Bluesky.
+There is no public API for setting it.
+
+Discord (https://cheerlights.com/discord):
+
+1. Join the CheerLights Discord at https://cheerlights.com/discord.
+2. In any channel, type `/cheerlights` and press Enter.
+3. Choose Set Color, then pick one of the eleven colors.
+
+The bot answers "Setting CheerLights to Color" with the color picked.
+Each person can set a new color once every 30 seconds.
+
+Bluesky (https://bsky.app/profile/cheerlights.bsky.social):
+
+A post counts when it has `#cheerlights` in it, mentions `@cheerlights.bsky.social`, or uses the word cheerlights, and names a color.
+A direct reply to a post from @cheerlights.bsky.social counts with only a color in it.
+Each of these posts changes the color:
+
+- `#cheerlights red`
+- `@cheerlights.bsky.social Turn it blue.`
+- `#cheerlights old lace` (oldlace works as one word or two)
+- `#cheerlights red then green then blue` (the colors play in the order written, about five seconds apart)
+- a reply of `pink` to a post from @cheerlights.bsky.social
+
+Typos in the word cheerlights count too (cheerlight, cheerligths).
+Each person can change the color once every 30 seconds; a second post sooner does nothing.
+A color outside the eleven (such as `#cheerlights teal`) does nothing, and so does a reply with only a color that answers someone else's reply instead of a CheerLights post.
+More: https://cheerlights.com/cheerlights-on-bluesky/
+
+Not ways to set the color:
+
+- Tweets and posts on X: they stopped changing the color in 2023, when CheerLights lost access to the Twitter API.
+- Mastodon and Telegram: bots on Mastodon and Telegram can set the color too, but they are not always running. Discord and Bluesky are the ways to count on.
+- `discord.gg/cheerlights`: not a CheerLights invite. The Discord invite is https://cheerlights.com/discord.
+
+## Building with CheerLights
+
+CheerLights is one color, shared by lights all over the world.
+Anyone can change it, and anything that reads it shows the same color within a second or two.
+This guide covers how to build something that follows the color: a light, a screen, an app, a bot, or a library.
+
+### The facts to get right
+
+- The color is always one of 11 names: red, green, blue, cyan, white, oldlace, purple, magenta, yellow, orange, pink.
+  The palette, with HEX values, palette order, and the ink (black or white) that reads on each, is [`colors.json`](https://raw.githubusercontent.com/cheerlights/cheerlights-spec/main/colors.json).
+- The feed's green is `#008000` and its oldlace is `#fdf5e6`.
+  Use the HEX the feed publishes, or the HEX in `colors.json`, instead of a color table from memory.
+- Names arrive in lowercase.
+  Compare them ignoring case, and read "Old Lace", "old-lace", and "oldlace" as `oldlace`.
+- Times are UTC.
+- Reading is free and needs no account or key.
+- There is no public API for setting the color.
+  People set it with the `/cheerlights` command on the [CheerLights Discord](https://cheerlights.com/discord) or a Bluesky post such as `#cheerlights red` (one change per person every 30 seconds).
+  Don't build anything that claims to set it another way.
+
+### Follow the color over MQTT
+
+Subscribe to the broker instead of polling.
+
+- Broker `mqtt.cheerlights.com`, port 1883, no username or password, no TLS.
+- Topic `color` carries the name (`red`); topic `hex` carries the HEX value (`#ff0000`).
+  `cheerlights` and `cheerlightsRGB` are the original topics with the same values, and many older projects use them.
+- Every topic holds a retained message, so the current color arrives as soon as you subscribe.
+  A light needs no separate first read.
+- Subscribe again after every reconnect, and wait a few seconds between attempts, so an outage does not turn into a reconnect storm.
+- A payload that is not a palette name or a `#rrggbb` value changes nothing: keep showing the last color.
+
+In a web page served over `https`, a browser cannot open the broker's WebSocket port (9001), because it has no TLS.
+Read ThingSpeak from the page instead.
+
+### Read the color over HTTP
+
+When MQTT is not available, read ThingSpeak channel 1417:
+
+- `https://api.thingspeak.com/channels/1417/feeds/last.json`: the name in `field1`, the HEX in `field2`, and the time in `created_at`.
+- `https://api.thingspeak.com/channels/1417/field/1/last.txt` and `https://api.thingspeak.com/channels/1417/field/2/last.txt`: plain text, with no JSON to parse, which suits a small board.
+
+Wait at least 15 seconds between reads, the floor the MATLAB package uses, and give each request a timeout.
+History is `https://api.thingspeak.com/channels/1417/feeds.json?results=N` with N up to 8000, oldest first.
+Old entries are not uniform: before 2015 `field2` is empty, and some 2017 HEX values are uppercase, so lowercase them and fall back to the name.
+
+### Use a library when one fits
+
+- Rust: the [Rust crate](https://github.com/cheerlights/cheerlights-rust-crate), `cargo add cheerlights`; on microcontrollers, a `no_std` core, built in CI for the ESP32, ESP32-S3, ESP32-C3, RP2350, and RP2040.
+- Python: the [Python package](https://github.com/cheerlights/cheerlights-python-package), `pip install cheerlights-api`.
+- MATLAB: the [MATLAB package](https://github.com/cheerlights/cheerlights-matlab-package), `mpminstall("cheerlights.mltbx", Prompt=false)` with `cheerlights.mltbx` from the latest release.
+- C++ (Arduino): the [Arduino library](https://github.com/cheerlights/cheerlights-arduino-library), `CheerLights` in the Arduino Library Manager; on microcontrollers, Wi-Fi Arduino boards, the ESP8266, and the ESP32.
+- JavaScript: the [JavaScript library](https://github.com/cheerlights/cheerlights-javascript), a `<script>` tag from jsDelivr (no npm package).
+- Perl: the [Perl module](https://github.com/cheerlights/cheerlights-perl-module), copy `CheerLights/API.pm` from the repository into your `lib/` folder (the CPAN release 1.00 installs no module file).
+
+The [libraries guide](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/libraries.md) compares what each one covers.
+For a new library or app, copy `colors.json` and `message-vectors.json` from the [CheerLights spec](https://github.com/cheerlights/cheerlights-spec) into its tests, and fail CI when a copy differs from the spec repository.
+
+### Find the color named in a sentence
+
+To turn a chat message or a post into a color, use the sentence rule: the palette names that appear as whole words, in any case, in order, each once.
+"green with envy" names green; "evergreen trees" names none.
+Don't write a regular expression from scratch.
+Use the Rust crate, or implement the rule from the [sentence rule guide](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/sentence-rule.md) and test it against all 20 vectors in `message-vectors.json` and the 4,050 in `message-vectors-extra.json`.
+
+### Pick the hardware path
+
+- No code: [WLED](https://cheerlights.com/first-cheerlights-light-wled/) on an ESP32 board, pointed at the broker, or the [CheerLights ESP32 firmware](https://cheerlights.github.io/cheerlights-esp32/) installed from the browser.
+- Arduino IDE: the Arduino library on a Wi-Fi board.
+- Rust: the `cheerlights` crate's `no_std` core on an ESP32, ESP32-S3, ESP32-C3, RP2350, or RP2040.
+- MicroPython: a Raspberry Pi Pico W reading ThingSpeak.
+- Bluetooth: a light for the CheerLights Android app follows the [CheerLights BLE profile](https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-profile.md), version 1, and its [test vectors](https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-vectors.json).
+
+Details for each are in the [lights guide](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/lights.md).
+
+### Guides
+
+- [feeds.md](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/feeds.md): every feed, the MQTT topics, setting the color.
+- [libraries.md](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/libraries.md): the official libraries, what each covers, and how to install them.
+- [sentence-rule.md](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/sentence-rule.md): the rule for finding colors in text, and how to test an implementation.
+- [lights.md](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/lights.md): WLED, the ESP32 firmware, Arduino, Rust on a microcontroller, the Pico W, Bluetooth.
+- [integrations.md](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/integrations.md): Home Assistant, web widgets, the terminal, Stream Deck, and MCP servers.
+
+## CheerLights libraries
+
+The official libraries read the CheerLights color in each language.
+They are meant to offer the same features under each language's own names, and to pass the same spec files; the table shows what each one covers today.
+
+### What each covers
+
+| | Rust crate | Python package | MATLAB package | Arduino library | JavaScript library | Perl module |
+|---|---|---|---|---|---|---|
+| Package | [crates.io `cheerlights`](https://crates.io/crates/cheerlights) 0.1.0 | [pypi `cheerlights-api`](https://pypi.org/project/cheerlights-api/) 0.2.0 | [GitHub release](https://github.com/cheerlights/cheerlights-matlab-package/releases/latest) 1.0.0 | [GitHub release](https://github.com/cheerlights/cheerlights-arduino-library/releases/latest) 1.0.5 | [GitHub release](https://github.com/cheerlights/cheerlights-javascript/releases/latest) 1.0.0 | [cpan `CheerLights::API`](https://metacpan.org/pod/CheerLights::API) 1.00 |
+| Current color | yes | yes | yes | yes | name and HEX, by callback | yes |
+| History | yes | times as text | yes | no | no | yes |
+| Palette | yes | name and HEX | HEX and RGB | no | no | name to HEX, with green as `#00FF00` |
+| Name and HEX helpers | yes | yes | yes | RGB and HSV of the current color, with green as `0x00FF00` | no | HEX to RGB, and a name check that also accepts `warmwhite` |
+| Sentence rule | yes | no | no | no | no | no |
+| Live changes | yes | no | `watch` polls every 15 seconds or more | no | no | no |
+| Timeouts and errors | yes | yes | yes | a timeout; a failed read keeps the last color | no | warns and returns nothing, with LWP's default timeout |
+| Weekly live CI | yes | no | no | no | no | no |
+| Microcontrollers | a `no_std` core, built in CI for the ESP32, ESP32-S3, ESP32-C3, RP2350, and RP2040 | no | no | Wi-Fi Arduino boards, the ESP8266, and the ESP32 | no | no |
+
+The shared features:
+
+- Current color: the name, HEX, RGB, and the UTC time it was set.
+- History: the last 1 to 8000 changes, oldest first, each with its time.
+- Palette: the 11 colors with name, HEX, RGB, palette index, and the ink that reads on each.
+- Name and HEX helpers: any case, with "Old Lace", "old-lace", and "oldlace" all read as oldlace.
+- Sentence rule: the palette colors named in a sentence, in order, each once.
+- Live changes: from the MQTT broker, the retained color first, reconnecting after outages.
+- Timeouts and errors: a 10 second timeout, and errors that tell unreachable, not a color, and bad input apart.
+- Weekly live CI: the spec files on every push, the live feed and broker weekly.
+
+### Rust
+
+https://github.com/cheerlights/cheerlights-rust-crate, documentation at https://docs.rs/cheerlights.
+Rust 1.87 or later.
+
+```bash
+cargo add cheerlights --features http
+```
+
+```rust
+fn main() -> Result<(), cheerlights::Error> {
+    let now = cheerlights::current()?;
+    let rgb = now.rgb().unwrap_or_default();
+    println!("{} {rgb} since {}", now.name.as_deref().unwrap_or("?"), now.set_at);
+    Ok(())
+}
+```
+
+Output from version 0.1.0 on 2026-11-29 (UTC):
+
+```text
+orange #ffa500 since 2026-11-29T03:23:23Z
+```
+
+The colors named in a sentence, with no network and no allocator:
+
+```rust
+use cheerlights::{Color, colors_in, first_color};
+
+assert_eq!(first_color("green with envy"), Some(Color::Green));
+assert_eq!(colors_in("red and green for the holidays").as_slice(), &[Color::Red, Color::Green]);
+assert!(colors_in("evergreen trees").is_empty());
+```
+
+Every change as it happens, with the `mqtt` feature:
+
+```rust
+fn main() -> Result<(), cheerlights::Error> {
+    for color in cheerlights::mqtt::follow()? {
+        match color {
+            Ok(color) => println!("{color} {}", color.hex()),
+            Err(e) => eprintln!("{e}; reconnecting"),
+        }
+    }
+    Ok(())
+}
+```
+
+With no features the crate is `no_std` and allocates nothing: the palette, the sentence rule, and parsers for the feed's JSON, its plain-text endpoints, and every MQTT topic, for a board that brings its own HTTP or MQTT client.
+
+### Python
+
+https://github.com/cheerlights/cheerlights-python-package
+
+```
+pip install cheerlights-api
+```
+
+```python
+import cheerlights_api
+
+print(cheerlights_api.get_current_color())       # {'color': 'green', 'hex': '#008000'}
+print(cheerlights_api.get_current_color_name())  # 'green'
+print(cheerlights_api.get_current_hex())         # '#008000'
+for entry in cheerlights_api.get_color_history(5):
+    print(f"{entry['timestamp']}: {entry['color']} ({entry['hex']})")
+print(cheerlights_api.hex_to_rgb('#008000'))     # (0, 128, 0)
+```
+
+The color and hex outputs above are from cheerlights-api 0.2.0 on 2026-11-28; your color will differ.
+
+### MATLAB
+
+https://github.com/cheerlights/cheerlights-matlab-package
+
+The MATLAB package reads the current color, the history, and the palette, and can watch for changes, with no toolboxes beyond MATLAB.
+Download `cheerlights.mltbx` from the latest release, then in MATLAB R2026b or later:
+
+```matlab
+mpminstall("cheerlights.mltbx", Prompt=false)
+cheerlights.currentColor()
+```
+
+In MATLAB R2025b, install it with `matlab.addons.install("cheerlights.mltbx")`.
+
+Without the package, one line reads the HEX value:
+
+```matlab
+thingspeak_data = webread("https://api.thingspeak.com/channels/1417/field/2/last.json");
+color = thingspeak_data.field2
+```
+
+### Arduino
+
+https://github.com/cheerlights/cheerlights-arduino-library
+
+The library for Wi-Fi Arduino boards: Arduino MKR1000, MKR WiFi 1010, Uno WiFi Rev2, Mega WiFi Rev2, Uno R4 WiFi, ESP8266, and ESP32.
+Install it in the Arduino IDE from Tools, Manage Libraries: search for "CheerLights" and click Install.
+
+- `begin(const char* ssid, const char* password)`: connect to Wi-Fi and start; `begin()` if your sketch manages Wi-Fi itself
+- `getCurrentColor()`: fetch the current color from ThingSpeak channel 1417
+- `currentColorName()`: the color name, such as "red"
+- `currentColorHex()`: the color as a number, such as 0xFF0000
+- `currentRed()`, `currentGreen()`, `currentBlue()`: 0 to 255 each
+- `hasColorChanged()`: true when the color changed since the last call
+- `reconnect()`, `isConnected()`: Wi-Fi helpers
+
+### JavaScript
+
+https://github.com/cheerlights/cheerlights-javascript
+
+A browser script from 2021 that reads the name and HEX and passes them to a callback.
+It has no npm package.
+For a page that shows the color, the [JavaScript widgets](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/integrations.md) are the current option.
+
+### Perl
+
+https://github.com/cheerlights/cheerlights-perl-module
+
+Copy `CheerLights/API.pm` from the repository into your project's `lib/` folder.
+Install its two dependencies, plus HTTPS support for the feed, with `cpanm LWP::UserAgent LWP::Protocol::https JSON`.
+The CPAN release, 1.00, installs no module file, so `cpanm CheerLights::API` reports success but `use CheerLights::API` fails.
+
+```perl
+use CheerLights::API qw(get_current_color get_color_history hex_to_rgb);
+
+my $now = get_current_color();
+print "$now->{color} $now->{hex}\n";
+my @rgb = hex_to_rgb($now->{hex});
+```
+
+`get_color_history($count)` returns the recent changes, and `color_name_to_hex($name)` gives a color name's HEX value.
+`color_name_to_hex` maps green to `#00FF00`, while the feed publishes `#008000`.
+
+## The CheerLights sentence rule
+
+The sentence rule turns a sentence into colors: the palette colors named in the text, in the order they first appear, each once.
+A message sets the color to the first one; the Bluesky bridge passes them all on, in order.
+The Bluesky bridge, the CheerLights app, and the Rust crate use this rule, so a sentence gives the same color everywhere.
+
+### The rule
+
+- The 11 palette names, in any case, as whole words: red, green, blue, cyan, white, oldlace, purple, magenta, yellow, orange, pink.
+- "old lace" with any run of spaces or hyphens between the words, or none, is `oldlace`.
+- A letter, digit, or underscore next to a name joins it to the word, so "evergreen", "redwood", "greenish", and "red2" name no color.
+- Hyphens, `#`, punctuation, emoji, and accents written as separate combining marks do not join, so "#red" and "red!" name red, and "red-orange" names red and orange.
+- Each color is reported once, as its palette name, in the order it first appears.
+
+The reference is a Python regular expression, in [`tools/message_vectors.py`](https://github.com/cheerlights/cheerlights-spec/blob/main/tools/message_vectors.py):
+
+```python
+PATTERNS = {c: (c if c != "oldlace" else r"old[\s-]*lace") for c in PALETTE}
+RULE = re.compile(r"\b(" + "|".join(PATTERNS.values()) + r")\b", re.IGNORECASE)
+```
+
+Because the reference is Python, "a letter" means what Python's `\w` matches with Unicode 16.0 (Python 3.14), and "a space" means what `\s` matches.
+Other languages draw that line in different places, so an implementation outside Python reads the ranges in [`word-characters.json`](https://raw.githubusercontent.com/cheerlights/cheerlights-spec/main/word-characters.json) instead of its own letter test.
+
+Case folding is Python's `re.IGNORECASE`: ASCII letters, plus the Turkish capital dotted I (U+0130) and small dotless i (U+0131) as `i`, and the Kelvin sign (U+212A) as `k`.
+So "PİNK" and "pınk" both name pink.
+Report the palette name that matched, not the matched text lowercased: lowercasing "PİNK" gives "pi̇nk", which is not a palette name.
+
+### An implementation
+
+Walk the text one character at a time.
+At each position whose previous character is not a word character, try the palette names in order.
+A name matches when each of its letters folds to the next character, and the character after the match is not a word character.
+For oldlace, match "old", skip any run of spaces and hyphens, then match "lace".
+On a match, add the color if it is new, and continue after the match; otherwise move on one character.
+
+### Test it
+
+- [`message-vectors.json`](https://raw.githubusercontent.com/cheerlights/cheerlights-spec/main/message-vectors.json): 20 sentences and the colors each names.
+- [`message-vectors-extra.json`](https://raw.githubusercontent.com/cheerlights/cheerlights-spec/main/message-vectors-extra.json): 4,050 more at the edges of the rule (case folding, word boundaries, spacing inside "old lace"), generated from the reference.
+
+```json
+{"text": "green with envy", "colors": ["green"]}
+{"text": "green, red, green again", "colors": ["green", "red"]}
+{"text": "evergreen trees", "colors": []}
+```
+
+An implementation passes when it gives the listed colors, in order, for every vector in both files.
+The hosted MCP server's `find_colors_in_text` tool applies the same rule.
+
+## Build a CheerLights light
+
+Any board that can read one of the feeds can follow the color.
+The paths below are grouped by what you have.
+
+### WLED, no code: Build Your First CheerLights Light with WLED
+
+https://cheerlights.com/first-cheerlights-light-wled/
+
+An LED strip that shows the CheerLights color, made by putting WLED (firmware that drives LED strips) on a small ESP32 board and pointing it at the CheerLights MQTT broker.
+Tested with WLED v16.0.0 on a GLEDOPTO WLED ESP32 Mini, an ESP32-C3 controller; other ESP32 boards were not tested with this guide.
+
+You need: an ESP32 board that runs WLED; a strip or string of addressable WS281x LEDs (5 V); a USB cable that carries data, not only power; a computer with desktop Chrome or Edge; a 2.4 GHz Wi-Fi network (ESP32-C3 boards do not connect to 5 GHz).
+
+1. Connect the strip's 5 V, ground, and data wires to the board, with the grounds shared. Note the data GPIO number.
+2. Install WLED from https://install.wled.me in desktop Chrome or Edge (skip this if a Wi-Fi network named WLED-AP appears when the board powers up).
+3. Join the WLED-AP network (password `wled1234`), open http://4.3.2.1, and enter your Wi-Fi under Settings, WiFi & Network. Then open WLED at http://wled.local or the board's IP address.
+4. Under Settings, LED & Hardware: LED type WS281x, the number of LEDs, the data GPIO (10 on the GLEDOPTO WLED ESP32 Mini; WLED's default for ESP32 is 16), and the color order (GRB for WS2812; many WS2811 pixels need RGB). On USB power, set Maximum Current to about 400 mA.
+5. Under Settings, Sync Interfaces, MQTT: Enable MQTT checked; Broker `mqtt.cheerlights.com`, Port `1883`; username and password blank; Device Topic `wled`; Group Topic `wled/all`. Save, then unplug the board and plug it back in.
+
+The strip lights up in the current CheerLights color after the restart.
+Color never arrives: check that MQTT is enabled, the broker is `mqtt.cheerlights.com`, and the Device Topic is `wled` (WLED's own default, `wled/` and a code, never receives the CheerLights color).
+Colors wrong (red shows as green): change the color order.
+Board keeps restarting: lower Maximum Current or give the strip its own 5 V supply with a shared ground.
+
+The same MQTT settings on one page: https://cheerlights.com/build/wled/
+
+### WLED on an ESP32-C3 with esptool
+
+https://cheerlights.com/wled-esp32-c3-cheerlights/
+
+Flashing WLED by hand with esptool, for scripting or offline use, on a board that already runs WLED (use install.wled.me for a blank chip).
+Tested with WLED v16.0.0 on a GLEDOPTO WLED ESP32 Mini (LED on GPIO 10, button on GPIO 9).
+
+```
+python -m esptool --port COM4 --baud 460800 write_flash 0x10000 WLED_16.0.0_ESP32-C3.bin
+```
+
+Replace COM4 with your port.
+The CheerLights MQTT settings are the same as above; WLED connects to the broker only at boot.
+
+### ESP32: the CheerLights firmware
+
+https://cheerlights.github.io/cheerlights-esp32/ (source: https://github.com/cheerlights/cheerlights-esp32)
+
+Firmware that makes an ESP32, ESP32-S3, C3, C5, C6, or H2 board with LEDs, or a LilyGO T-Display with its screen, show the CheerLights color.
+Open the install page in Chrome or Edge on a computer, plug the board in by USB, and click Install firmware; the page helps find the LED pin, then you choose Wi-Fi or Bluetooth.
+On Wi-Fi, the light gets the color itself.
+On Bluetooth, the CheerLights app for Android passes it the color.
+Home Assistant finds a Wi-Fi CheerLights light on the network.
+
+### Arduino
+
+https://cheerlights.com/arduino-library-for-cheerlights/ (source: https://github.com/cheerlights/cheerlights-arduino-library)
+
+The Arduino library runs on Wi-Fi Arduino boards, the ESP8266, and the ESP32; the [libraries guide](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/libraries.md) lists its functions.
+It reads the plain-text color name from ThingSpeak.
+`hasColorChanged()` tells a sketch when to update its LEDs.
+
+### Rust on a microcontroller
+
+https://github.com/cheerlights/cheerlights-rust-crate
+
+With no features, the `cheerlights` crate is `no_std` and allocates nothing.
+It builds for the ESP32-C3 (`riscv32imc-unknown-none-elf`), the RP2350 (`thumbv8m.main-none-eabihf`), and the RP2040 (`thumbv6m-none-eabi`) with the standard Rust toolchain, and for the ESP32 and ESP32-S3 (`xtensa-esp32-none-elf`, `xtensa-esp32s3-none-elf`) with Espressif's toolchain from `espup`: `cargo +esp build --target xtensa-esp32s3-none-elf -Zbuild-std=core`.
+
+```toml
+[dependencies]
+cheerlights = { version = "0.1.0", default-features = false }
+```
+
+The board brings its own Wi-Fi and its own HTTP or MQTT client; the crate parses what they receive:
+
+- `cheerlights::mqtt::parse(topic, payload)`: the RGB value in a message on any CheerLights topic, name or HEX.
+- `cheerlights::feed::parse_entry(body)`: the color, HEX, and time in `feeds/last.json`.
+- `cheerlights::feed::parse_last_name(body)`: the color in `field/1/last.txt`.
+- `Rgb`'s `r`, `g`, and `b`: the values an RGB LED or a NeoPixel takes.
+
+### Raspberry Pi Pico W and MicroPython
+
+https://cheerlights.com/cheerlights-raspberry-pi-pico-w-micropython/ (code: https://github.com/cheerlights/raspberry-pi-pico-w)
+
+A Pico W running MicroPython, programmed from Thonny, that reads the CheerLights color from ThingSpeak and lights a Pimoroni Galactic Unicorn.
+Hold BOOTSEL while plugging the Pico W in, and copy the MicroPython UF2 file that fits your setup: a bare Pico W, or one on a display such as the Galactic Unicorn (the guide links Pimoroni's UF2 files). Then save `WIFI_CONFIG.py` with your 2.4 GHz network, plus `network_manager.py`, on the Pico:
+
+```
+SSID = "change"
+PSK = "change"
+COUNTRY = "US"
+```
+
+`network_test.py` checks the connection and prints the latest CheerLights HEX value; `cheerlights_galactic_unicorn_basic.py` lights the display.
+For Halloween, a glowing skull with Pimoroni's Wireless Plasma Kit (a Pico W on board): https://cheerlights.com/make-your-own-cheerlights-display-for-halloween-fearlights/
+
+### Text on an LED matrix
+
+https://github.com/cheerlights/cheerlights-pixel-font
+
+For scrolling words on a matrix or a small screen, the CheerLights Pixel Font is a 5 by 7 font with accented letters and symbols such as a heart, a pumpkin, and a string of lights.
+It comes as a C header for Arduino and ESP32 (`dist/c/cheerlights_pixel.h`), a MicroPython module, a BDF font for CircuitPython, a Python package, and TrueType and web fonts.
+Since version 0.9.0, the CheerLights ESP32 firmware scrolls its words in this font.
+
+### More examples
+
+- [Raspberry Pi Pico W](https://github.com/cheerlights/raspberry-pi-pico-w): MicroPython on a Pico W with a Pimoroni Galactic Unicorn.
+- [CheerOrb](https://github.com/cheerlights/cheerorbs): a DIY CheerLights display for learning the basics of IoT.
+- [ESP8266 NeoPixel strip](https://github.com/cheerlights/esp8266_neopixel_strip): an Arduino sketch that reads ThingSpeak and colors a WS2812 strip.
+- [Particle Photon IR lights](https://github.com/cheerlights/particle_photon_sleepylights): reads the color and sends it to infrared-controlled lights.
+- [iOS Scriptable widget](https://github.com/cheerlights/cheerlights-scriptable-widget): a home screen widget for iPhone and iPad, made with the Scriptable app.
+
+### Bluetooth
+
+https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-profile.md
+
+A Bluetooth light gets the color from the CheerLights app for Android instead of from Wi-Fi.
+The CheerLights BLE profile, version 1, specifies the GATT service, the color frame, and the brightness, effect, and text characteristics; a light that follows it works with the app.
+Test every format against [`ble-vectors.json`](https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-vectors.json).
+The CheerLights ESP32 firmware is the reference implementation.
+
+## CheerLights integrations
+
+Ready-made ways to show the CheerLights color, and the servers that let an AI assistant read it.
+
+### Home Assistant
+
+https://cheerlights.com/cheerlights-home-assistant/ (source and full tutorial: https://github.com/cheerlights/cheerlights-home-assistant)
+
+The CheerLights integration adds the color as a sensor (with HEX and RGB values and the time it was set, over MQTT), a Follow switch that changes the lights you pick to each new color (by default only lights that are already on), and CheerLights ESP32 lights as devices.
+On Home Assistant 2026.11 or later, open Settings, Marketplace, Add from link, and paste https://github.com/cheerlights/cheerlights-home-assistant.
+On 2026.3 to 2026.10, add the same link in HACS under Custom repositories, type Integration.
+Download CheerLights, restart Home Assistant, then add the integration under Settings, Devices and services.
+It needs Home Assistant 2026.3 or later.
+
+### A web page: JavaScript widgets
+
+https://cheerlights.com/cheerlights-javascript-widgets/ (source: https://github.com/cheerlights/cheerlights-javascript-widgets)
+
+Pages that show the live color, to embed in an iframe on a website, a WordPress blog (Shortcode block), or a Home Assistant dashboard (Webpage card):
+
+- Solid color: https://widgets.cheerlights.com/color.html
+- CheerLights logo: https://widgets.cheerlights.com/logo.html
+- FearLights logo: https://widgets.cheerlights.com/fearlights.html
+- Snow: https://widgets.cheerlights.com/snow.html
+- Lanterns: https://widgets.cheerlights.com/lanterns.html
+- Leaves: https://widgets.cheerlights.com/leaves.html
+- Aurora: https://widgets.cheerlights.com/aurora.html
+- Particle: https://widgets.cheerlights.com/particle.html
+- Digital clock: https://widgets.cheerlights.com/clock.html
+
+### A terminal: CheerLights Terminal
+
+https://cheerlights.com/cheerlights-terminal-live-dashboard/ (source: https://github.com/cheerlights/cheerlights-terminal)
+
+A live dashboard of the color in your terminal, following the `cheerlights` and `cheerlightsRGB` MQTT topics, with ThingSpeak as a fallback.
+Needs Python 3.13 or newer and uv, on Windows, macOS, or Linux.
+
+```
+uv tool install git+https://github.com/cheerlights/cheerlights-terminal.git
+uv tool update-shell
+cheerlights
+```
+
+Try it once without installing: `uvx --from git+https://github.com/cheerlights/cheerlights-terminal.git cheerlights`.
+`cheerlights --once` prints the color and exits; `cheerlights --zen` fills the window with the color.
+
+### Elgato Stream Deck
+
+https://cheerlights.com/stream-deck-plugin-bubbles-aurora/ (plugin: https://marketplace.elgato.com/product/cheerlights-92a7e529-1b18-40ac-baa9-64c13b6bf201)
+
+A plugin that shows and animates the current color on Stream Deck keys.
+
+### AI assistants and agents
+
+- MCP server, hosted: https://cheerlights.com/mcp, over Streamable HTTP, with nothing to install. Read-only tools: `get_current_cheerlights_color`, `get_cheerlights_history`, `analyze_color_statistics`, `search_colors`, `get_hex_color_code`, `find_colors_in_text`, `get_cheerlights_guide`, `search_cheerlights_site`, `get_cheerlights_page`, `list_recent_posts`. In Claude Code: `claude mcp add --transport http cheerlights https://cheerlights.com/mcp`. Server card: https://cheerlights.com/.well-known/mcp/server-card.json
+- MCP server, local: `uvx cheerlights-mcp` (https://pypi.org/project/cheerlights-mcp/); in Claude Code, `claude mcp add cheerlights -- uvx cheerlights-mcp`. Source and full tool reference: https://github.com/cheerlights/cheerlights-mcp
+- Both read the color; neither can set it.
+  The hosted server does not keep your IP address or store tool arguments: https://cheerlights.com/mcp-privacy/
+- A skill for coding agents that carries these guides; in Claude Code, install it with `/plugin install cheerlights --marketplace cheerlights/cheerlights-spec`.
+  It also connects the hosted MCP server.
+  Other agents can copy the [`cheerlights` skill folder](https://github.com/cheerlights/cheerlights-spec/tree/main/plugins/cheerlights/skills/cheerlights).
+- https://cheerlights.com/llms.txt and https://cheerlights.com/llms-full.txt: the same facts for any language model.
+
+## More
+
+- Build page, every guide: https://cheerlights.com/build/
+- Learn page, the API reference: https://cheerlights.com/learn/
+- Change the color: https://cheerlights.com/change/
+- The spec and the facts this file is built from: https://github.com/cheerlights/cheerlights-spec
+- Live stream on Twitch: https://www.twitch.tv/cheerlights
+- Blog, projects and news: https://cheerlights.com/blog/
+- Code: https://github.com/cheerlights

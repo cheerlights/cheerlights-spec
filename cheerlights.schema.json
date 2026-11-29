@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cheerlights/cheerlights-spec/main/cheerlights.schema.json",
+  "title": "CheerLights facts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["about", "name", "summary", "site", "github", "spec", "palette", "read", "set", "sentence_rule", "bluetooth", "features", "libraries", "projects", "examples", "unlisted", "agents", "docs"],
+  "$defs": {
+    "url": { "type": "string", "pattern": "^https://" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$" },
+    "registry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "package", "url"],
+      "properties": {
+        "kind": { "enum": ["crates.io", "pypi", "npm", "cpan", "github-release"] },
+        "package": { "type": "string", "minLength": 1 },
+        "url": { "$ref": "#/$defs/url" }
+      }
+    },
+    "support": { "type": "string", "pattern": "^(yes|no|partial: .+)$" }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "about": { "type": "string" },
+    "name": { "const": "CheerLights" },
+    "summary": { "type": "string", "minLength": 20 },
+    "site": { "$ref": "#/$defs/url" },
+    "github": { "$ref": "#/$defs/url" },
+    "spec": { "$ref": "#/$defs/url" },
+    "palette": { "const": "colors.json" },
+    "read": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["thingspeak", "adafruit_io", "mqtt"],
+      "properties": {
+        "thingspeak": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["channel", "page", "name", "hex", "last", "history", "max_results"],
+          "properties": {
+            "channel": { "type": "integer" },
+            "page": { "$ref": "#/$defs/url" },
+            "name": { "$ref": "#/$defs/url" },
+            "hex": { "$ref": "#/$defs/url" },
+            "last": { "$ref": "#/$defs/url" },
+            "history": { "$ref": "#/$defs/url" },
+            "max_results": { "type": "integer" }
+          }
+        },
+        "adafruit_io": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["user", "color", "hex", "color_page", "hex_page"],
+          "properties": {
+            "user": { "type": "string" },
+            "color": { "$ref": "#/$defs/url" },
+            "hex": { "$ref": "#/$defs/url" },
+            "color_page": { "$ref": "#/$defs/url" },
+            "hex_page": { "$ref": "#/$defs/url" }
+          }
+        },
+        "mqtt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["host", "port", "websocket_port", "tls", "topics"],
+          "properties": {
+            "host": { "type": "string" },
+            "port": { "type": "integer" },
+            "websocket_port": { "type": "integer" },
+            "tls": { "type": "boolean" },
+            "topics": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["topic", "payload", "note"],
+                "properties": { "topic": { "type": "string" }, "payload": { "enum": ["name", "hex"] }, "note": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["discord", "bluesky", "bluesky_guide", "guide", "rate_limit_seconds"],
+      "properties": {
+        "discord": { "$ref": "#/$defs/url" },
+        "bluesky": { "$ref": "#/$defs/url" },
+        "bluesky_guide": { "$ref": "#/$defs/url" },
+        "guide": { "$ref": "#/$defs/url" },
+        "rate_limit_seconds": { "type": "integer" }
+      }
+    },
+    "sentence_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vectors", "extra_vectors", "word_characters", "reference"],
+      "properties": { "vectors": { "type": "string" }, "extra_vectors": { "type": "string" }, "word_characters": { "type": "string" }, "reference": { "type": "string" } }
+    },
+    "bluetooth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "vectors", "protocol_version"],
+      "properties": { "profile": { "$ref": "#/$defs/url" }, "vectors": { "$ref": "#/$defs/url" }, "protocol_version": { "type": "integer" } }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "about"],
+        "properties": { "id": { "type": "string", "pattern": "^[a-z_]+$" }, "name": { "type": "string" }, "about": { "type": "string" } }
+      }
+    },
+    "libraries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "language", "repo", "registry", "version", "install", "docs", "features"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "language": { "type": "string" },
+          "repo": { "$ref": "#/$defs/url" },
+          "registry": { "$ref": "#/$defs/registry" },
+          "version": { "$ref": "#/$defs/version" },
+          "install": { "type": "string" },
+          "docs": { "$ref": "#/$defs/url" },
+          "microcontroller": { "type": "string" },
+          "features": { "type": "object", "additionalProperties": { "$ref": "#/$defs/support" } }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "url", "about"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "repo": { "$ref": "#/$defs/url" },
+          "registry": { "$ref": "#/$defs/registry" },
+          "version": { "$ref": "#/$defs/version" },
+          "url": { "$ref": "#/$defs/url" },
+          "about": { "type": "string" }
+        },
+        "dependentRequired": { "registry": ["version"] }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "repo", "about"],
+        "properties": { "name": { "type": "string" }, "repo": { "$ref": "#/$defs/url" }, "about": { "type": "string" } }
+      }
+    },
+    "unlisted": {
+      "type": "array",
+      "description": "Public repositories in the organization that agent resources leave out, each with the reason. tools/freshness.py fails on a public repository that is in neither the lists above nor here.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["repo", "reason"],
+        "properties": { "repo": { "$ref": "#/$defs/url" }, "reason": { "type": "string" } }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mcp", "mcp_local", "llms", "llms_full", "plugin", "guides"],
+      "properties": {
+        "mcp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "server_card", "privacy", "add", "tools"],
+          "properties": {
+            "url": { "$ref": "#/$defs/url" },
+            "server_card": { "$ref": "#/$defs/url" },
+            "privacy": { "$ref": "#/$defs/url" },
+            "add": { "type": "string" },
+            "tools": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" }, "uniqueItems": true }
+          }
+        },
+        "mcp_local": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["run", "add"],
+          "properties": { "run": { "type": "string" }, "add": { "type": "string" } }
+        },
+        "llms": { "$ref": "#/$defs/url" },
+        "llms_full": { "$ref": "#/$defs/url" },
+        "plugin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["marketplace", "name", "install"],
+          "properties": { "marketplace": { "type": "string" }, "name": { "type": "string" }, "install": { "type": "string" } }
+        },
+        "guides": { "type": "array", "items": { "type": "string", "pattern": "^[a-z-]+$" }, "uniqueItems": true }
+      }
+    },
+    "docs": { "type": "object", "additionalProperties": { "$ref": "#/$defs/url" } }
+  }
+}

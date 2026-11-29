@@ -1,0 +1,259 @@
+{
+  "$schema": "./cheerlights.schema.json",
+  "about": "The facts about CheerLights that libraries, apps, and agent resources are built from. llms.txt, llms-full.txt, and the agent skill are generated from this file by `uv run tools/agent_resources.py`.",
+  "name": "CheerLights",
+  "summary": "CheerLights is a global network of lights that all show the same color. Anyone sets the color on the CheerLights Discord or by posting on Bluesky, and the current color is published to ThingSpeak, Adafruit IO, and an MQTT broker. Reading the color is free and needs no key. Started in 2011 by Hans Scharler as a \"Hello, World\" for learning IoT.",
+  "site": "https://cheerlights.com",
+  "github": "https://github.com/cheerlights",
+  "spec": "https://github.com/cheerlights/cheerlights-spec",
+  "palette": "colors.json",
+  "read": {
+    "thingspeak": {
+      "channel": 1417,
+      "page": "https://thingspeak.com/channels/1417",
+      "name": "https://api.thingspeak.com/channels/1417/field/1/last.txt",
+      "hex": "https://api.thingspeak.com/channels/1417/field/2/last.txt",
+      "last": "https://api.thingspeak.com/channels/1417/feeds/last.json",
+      "history": "https://api.thingspeak.com/channels/1417/feeds.json",
+      "max_results": 8000
+    },
+    "adafruit_io": {
+      "user": "cheerlights",
+      "color": "https://io.adafruit.com/api/v2/cheerlights/feeds/color/data",
+      "hex": "https://io.adafruit.com/api/v2/cheerlights/feeds/hex/data",
+      "color_page": "https://io.adafruit.com/cheerlights/feeds/color",
+      "hex_page": "https://io.adafruit.com/cheerlights/feeds/hex"
+    },
+    "mqtt": {
+      "host": "mqtt.cheerlights.com",
+      "port": 1883,
+      "websocket_port": 9001,
+      "tls": false,
+      "topics": [
+        { "topic": "color", "payload": "name", "note": "the color name" },
+        { "topic": "colour", "payload": "name", "note": "the color name, same as `color`" },
+        { "topic": "hex", "payload": "hex", "note": "the HEX value" },
+        { "topic": "wled/col", "payload": "hex", "note": "the HEX value, for WLED devices" },
+        { "topic": "wled/color/set", "payload": "hex", "note": "the HEX value, for WLED devices" },
+        { "topic": "cheerlights", "payload": "name", "note": "the color name (the original topic, still published)" },
+        { "topic": "cheerlightsRGB", "payload": "hex", "note": "the HEX value (the original topic, still published)" }
+      ]
+    }
+  },
+  "set": {
+    "discord": "https://cheerlights.com/discord",
+    "bluesky": "https://bsky.app/profile/cheerlights.bsky.social",
+    "bluesky_guide": "https://cheerlights.com/cheerlights-on-bluesky/",
+    "guide": "https://cheerlights.com/change/",
+    "rate_limit_seconds": 30
+  },
+  "sentence_rule": {
+    "vectors": "message-vectors.json",
+    "extra_vectors": "message-vectors-extra.json",
+    "word_characters": "word-characters.json",
+    "reference": "tools/message_vectors.py"
+  },
+  "bluetooth": {
+    "profile": "https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-profile.md",
+    "vectors": "https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-vectors.json",
+    "protocol_version": 1
+  },
+  "features": [
+    { "id": "current", "name": "Current color", "about": "the name, HEX, RGB, and the UTC time it was set" },
+    { "id": "history", "name": "History", "about": "the last 1 to 8000 changes, oldest first, each with its time" },
+    { "id": "palette", "name": "Palette", "about": "the 11 colors with name, HEX, RGB, palette index, and the ink that reads on each" },
+    { "id": "helpers", "name": "Name and HEX helpers", "about": "any case, with \"Old Lace\", \"old-lace\", and \"oldlace\" all read as oldlace" },
+    { "id": "sentence_rule", "name": "Sentence rule", "about": "the palette colors named in a sentence, in order, each once" },
+    { "id": "live", "name": "Live changes", "about": "from the MQTT broker, the retained color first, reconnecting after outages" },
+    { "id": "errors", "name": "Timeouts and errors", "about": "a 10 second timeout, and errors that tell unreachable, not a color, and bad input apart" },
+    { "id": "weekly_ci", "name": "Weekly live CI", "about": "the spec files on every push, the live feed and broker weekly" }
+  ],
+  "libraries": [
+    {
+      "id": "rust",
+      "name": "Rust crate",
+      "language": "Rust",
+      "repo": "https://github.com/cheerlights/cheerlights-rust-crate",
+      "registry": { "kind": "crates.io", "package": "cheerlights", "url": "https://crates.io/crates/cheerlights" },
+      "version": "0.1.0",
+      "install": "`cargo add cheerlights`",
+      "docs": "https://docs.rs/cheerlights",
+      "microcontroller": "a `no_std` core, built in CI for the ESP32, ESP32-S3, ESP32-C3, RP2350, and RP2040",
+      "features": { "current": "yes", "history": "yes", "palette": "yes", "helpers": "yes", "sentence_rule": "yes", "live": "yes", "errors": "yes", "weekly_ci": "yes" }
+    },
+    {
+      "id": "python",
+      "name": "Python package",
+      "language": "Python",
+      "repo": "https://github.com/cheerlights/cheerlights-python-package",
+      "registry": { "kind": "pypi", "package": "cheerlights-api", "url": "https://pypi.org/project/cheerlights-api/" },
+      "version": "0.2.0",
+      "install": "`pip install cheerlights-api`",
+      "docs": "https://cheerlights.com/official-python-package-for-the-cheerlights-api/",
+      "features": { "current": "yes", "history": "partial: times as text", "palette": "partial: name and HEX", "helpers": "yes", "sentence_rule": "no", "live": "no", "errors": "yes", "weekly_ci": "no" }
+    },
+    {
+      "id": "matlab",
+      "name": "MATLAB package",
+      "language": "MATLAB",
+      "repo": "https://github.com/cheerlights/cheerlights-matlab-package",
+      "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-matlab-package", "url": "https://github.com/cheerlights/cheerlights-matlab-package/releases/latest" },
+      "version": "1.0.0",
+      "install": "`mpminstall(\"cheerlights.mltbx\", Prompt=false)` with `cheerlights.mltbx` from the latest release",
+      "docs": "https://github.com/cheerlights/cheerlights-matlab-package",
+      "features": { "current": "yes", "history": "yes", "palette": "partial: HEX and RGB", "helpers": "yes", "sentence_rule": "no", "live": "partial: `watch` polls every 15 seconds or more", "errors": "yes", "weekly_ci": "no" }
+    },
+    {
+      "id": "arduino",
+      "name": "Arduino library",
+      "language": "C++ (Arduino)",
+      "repo": "https://github.com/cheerlights/cheerlights-arduino-library",
+      "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-arduino-library", "url": "https://github.com/cheerlights/cheerlights-arduino-library/releases/latest" },
+      "version": "1.0.5",
+      "install": "`CheerLights` in the Arduino Library Manager",
+      "docs": "https://cheerlights.com/arduino-library-for-cheerlights/",
+      "microcontroller": "Wi-Fi Arduino boards, the ESP8266, and the ESP32",
+      "features": { "current": "yes", "history": "no", "palette": "no", "helpers": "partial: RGB and HSV of the current color, with green as `0x00FF00`", "sentence_rule": "no", "live": "no", "errors": "partial: a timeout; a failed read keeps the last color", "weekly_ci": "no" }
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript library",
+      "language": "JavaScript",
+      "repo": "https://github.com/cheerlights/cheerlights-javascript",
+      "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-javascript", "url": "https://github.com/cheerlights/cheerlights-javascript/releases/latest" },
+      "version": "1.0.0",
+      "install": "a `<script>` tag from jsDelivr (no npm package)",
+      "docs": "https://github.com/cheerlights/cheerlights-javascript",
+      "features": { "current": "partial: name and HEX, by callback", "history": "no", "palette": "no", "helpers": "no", "sentence_rule": "no", "live": "no", "errors": "no", "weekly_ci": "no" }
+    },
+    {
+      "id": "perl",
+      "name": "Perl module",
+      "language": "Perl",
+      "repo": "https://github.com/cheerlights/cheerlights-perl-module",
+      "registry": { "kind": "cpan", "package": "CheerLights::API", "url": "https://metacpan.org/pod/CheerLights::API" },
+      "version": "1.00",
+      "install": "copy `CheerLights/API.pm` from the repository into your `lib/` folder (the CPAN release 1.00 installs no module file)",
+      "docs": "https://metacpan.org/pod/CheerLights::API",
+      "features": { "current": "yes", "history": "yes", "palette": "partial: name to HEX, with green as `#00FF00`", "helpers": "partial: HEX to RGB, and a name check that also accepts `warmwhite`", "sentence_rule": "no", "live": "no", "errors": "partial: warns and returns nothing, with LWP's default timeout", "weekly_ci": "no" }
+    }
+  ],
+  "projects": [
+    {
+      "id": "esp32-firmware",
+      "name": "ESP32 firmware",
+      "repo": "https://github.com/cheerlights/cheerlights-esp32",
+      "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-esp32", "url": "https://github.com/cheerlights/cheerlights-esp32/releases/latest" },
+      "version": "0.9.0",
+      "url": "https://cheerlights.github.io/cheerlights-esp32/",
+      "about": "an ESP32 light that follows the color over Wi-Fi or Bluetooth, installed from the browser"
+    },
+    {
+      "id": "home-assistant",
+      "name": "Home Assistant integration",
+      "repo": "https://github.com/cheerlights/cheerlights-home-assistant",
+      "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-home-assistant", "url": "https://github.com/cheerlights/cheerlights-home-assistant/releases/latest" },
+      "version": "0.2.1",
+      "url": "https://cheerlights.com/cheerlights-home-assistant/",
+      "about": "the color as a sensor, a Follow switch for your lights, and CheerLights ESP32 lights as devices"
+    },
+    {
+      "id": "mcp",
+      "name": "MCP server",
+      "repo": "https://github.com/cheerlights/cheerlights-mcp",
+      "registry": { "kind": "pypi", "package": "cheerlights-mcp", "url": "https://pypi.org/project/cheerlights-mcp/" },
+      "version": "3.0.0",
+      "url": "https://pypi.org/project/cheerlights-mcp/",
+      "about": "the code behind `uvx cheerlights-mcp`, with the full tool reference"
+    },
+    {
+      "id": "terminal",
+      "name": "CheerLights Terminal",
+      "repo": "https://github.com/cheerlights/cheerlights-terminal",
+      "url": "https://cheerlights.com/cheerlights-terminal-live-dashboard/",
+      "about": "shows the current color in a terminal as ASCII art"
+    },
+    {
+      "id": "widgets",
+      "name": "JavaScript widgets",
+      "repo": "https://github.com/cheerlights/cheerlights-javascript-widgets",
+      "url": "https://cheerlights.com/cheerlights-javascript-widgets/",
+      "about": "embeddable web widgets"
+    },
+    {
+      "id": "stream-deck",
+      "name": "Stream Deck plugin",
+      "url": "https://marketplace.elgato.com/product/cheerlights-92a7e529-1b18-40ac-baa9-64c13b6bf201",
+      "about": "shows and animates the current color on Elgato Stream Deck keys"
+    },
+    {
+      "id": "pixel-font",
+      "name": "CheerLights Pixel Font",
+      "repo": "https://github.com/cheerlights/cheerlights-pixel-font",
+      "url": "https://github.com/cheerlights/cheerlights-pixel-font",
+      "about": "a 5 by 7 pixel font for LED matrices, small screens, and terminals, as a C header for Arduino and ESP32, a MicroPython module, a BDF font for CircuitPython, a Python package (`pip install git+https://github.com/cheerlights/cheerlights-pixel-font`), and TrueType and web fonts"
+    },
+    {
+      "id": "wled-esp32-c3",
+      "name": "WLED on the ESP32-C3",
+      "repo": "https://github.com/cheerlights/WLED-ESP32-C3",
+      "url": "https://cheerlights.com/wled-esp32-c3-cheerlights/",
+      "about": "flashing WLED onto an ESP32-C3 with esptool and pointing it at the CheerLights broker"
+    }
+  ],
+  "examples": [
+    { "name": "Raspberry Pi Pico W", "repo": "https://github.com/cheerlights/raspberry-pi-pico-w", "about": "MicroPython on a Pico W with a Pimoroni Galactic Unicorn" },
+    { "name": "CheerOrb", "repo": "https://github.com/cheerlights/cheerorbs", "about": "a DIY CheerLights display for learning the basics of IoT" },
+    { "name": "ESP8266 NeoPixel strip", "repo": "https://github.com/cheerlights/esp8266_neopixel_strip", "about": "an Arduino sketch that reads ThingSpeak and colors a WS2812 strip" },
+    { "name": "Particle Photon IR lights", "repo": "https://github.com/cheerlights/particle_photon_sleepylights", "about": "reads the color and sends it to infrared-controlled lights" },
+    { "name": "iOS Scriptable widget", "repo": "https://github.com/cheerlights/cheerlights-scriptable-widget", "about": "a home screen widget for iPhone and iPad, made with the Scriptable app" }
+  ],
+  "unlisted": [
+    { "repo": "https://github.com/cheerlights/.github", "reason": "the organization's profile page" },
+    { "repo": "https://github.com/cheerlights/cheerlights.github.io", "reason": "the organization's landing page, which links to everything here" },
+    { "repo": "https://github.com/cheerlights/cheerlights-matrix", "reason": "empty, no README" },
+    { "repo": "https://github.com/cheerlights/cheerlights-websocket-widgets", "reason": "a 2022 demo; the JavaScript widgets replace it" },
+    { "repo": "https://github.com/cheerlights/cheerlights-discord-bot", "reason": "a bot that sets the color; left out for now (Hans, 2026-11-29)" },
+    { "repo": "https://github.com/cheerlights/cheerlights-telegram", "reason": "a bot that sets the color; left out for now (Hans, 2026-11-29)" }
+  ],
+  "agents": {
+    "mcp": {
+      "url": "https://cheerlights.com/mcp",
+      "server_card": "https://cheerlights.com/.well-known/mcp/server-card.json",
+      "privacy": "https://cheerlights.com/mcp-privacy/",
+      "add": "claude mcp add --transport http cheerlights https://cheerlights.com/mcp",
+      "tools": [
+        "get_current_cheerlights_color",
+        "get_cheerlights_history",
+        "analyze_color_statistics",
+        "search_colors",
+        "get_hex_color_code",
+        "find_colors_in_text",
+        "get_cheerlights_guide",
+        "search_cheerlights_site",
+        "get_cheerlights_page",
+        "list_recent_posts"
+      ]
+    },
+    "mcp_local": {
+      "run": "uvx cheerlights-mcp",
+      "add": "claude mcp add cheerlights -- uvx cheerlights-mcp"
+    },
+    "llms": "https://cheerlights.com/llms.txt",
+    "llms_full": "https://cheerlights.com/llms-full.txt",
+    "plugin": {
+      "marketplace": "cheerlights/cheerlights-spec",
+      "name": "cheerlights",
+      "install": "/plugin install cheerlights --marketplace cheerlights/cheerlights-spec"
+    },
+    "guides": ["building", "feeds", "libraries", "sentence-rule", "lights", "integrations"]
+  },
+  "docs": {
+    "learn": "https://cheerlights.com/learn/",
+    "build": "https://cheerlights.com/build/",
+    "first_light": "https://cheerlights.com/first-cheerlights-light-wled/",
+    "wled": "https://cheerlights.com/build/wled/",
+    "blog": "https://cheerlights.com/blog/",
+    "twitch": "https://www.twitch.tv/cheerlights"
+  }
+}

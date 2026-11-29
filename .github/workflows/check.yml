@@ -14,5 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - run: for f in *.json .claude-plugin/*.json plugins/*/.claude-plugin/*.json plugins/*/.mcp.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
       - run: uv run tools/message_vectors.py --check
-      - run: for f in *.json; do python3 -m json.tool "$f" > /dev/null || exit 1; done
+      - run: uv run tools/word_characters.py --check
+      # Validates cheerlights.json against its schema, then compares llms.txt, llms-full.txt, and the skill with what it gives.
+      - run: uv run tools/agent_resources.py --check

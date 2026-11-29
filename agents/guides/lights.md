@@ -1,0 +1,114 @@
+# Build a CheerLights light
+
+Any board that can read one of the feeds can follow the color.
+The paths below are grouped by what you have.
+
+## WLED, no code: Build Your First CheerLights Light with WLED
+
+{{docs.first_light}}
+
+An LED strip that shows the CheerLights color, made by putting WLED (firmware that drives LED strips) on a small ESP32 board and pointing it at the CheerLights MQTT broker.
+Tested with WLED v16.0.0 on a GLEDOPTO WLED ESP32 Mini, an ESP32-C3 controller; other ESP32 boards were not tested with this guide.
+
+You need: an ESP32 board that runs WLED; a strip or string of addressable WS281x LEDs (5 V); a USB cable that carries data, not only power; a computer with desktop Chrome or Edge; a 2.4 GHz Wi-Fi network (ESP32-C3 boards do not connect to 5 GHz).
+
+1. Connect the strip's 5 V, ground, and data wires to the board, with the grounds shared. Note the data GPIO number.
+2. Install WLED from https://install.wled.me in desktop Chrome or Edge (skip this if a Wi-Fi network named WLED-AP appears when the board powers up).
+3. Join the WLED-AP network (password `wled1234`), open http://4.3.2.1, and enter your Wi-Fi under Settings, WiFi & Network. Then open WLED at http://wled.local or the board's IP address.
+4. Under Settings, LED & Hardware: LED type WS281x, the number of LEDs, the data GPIO (10 on the GLEDOPTO WLED ESP32 Mini; WLED's default for ESP32 is 16), and the color order (GRB for WS2812; many WS2811 pixels need RGB). On USB power, set Maximum Current to about 400 mA.
+5. Under Settings, Sync Interfaces, MQTT: Enable MQTT checked; Broker `{{read.mqtt.host}}`, Port `{{read.mqtt.port}}`; username and password blank; Device Topic `wled`; Group Topic `wled/all`. Save, then unplug the board and plug it back in.
+
+The strip lights up in the current CheerLights color after the restart.
+Color never arrives: check that MQTT is enabled, the broker is `{{read.mqtt.host}}`, and the Device Topic is `wled` (WLED's own default, `wled/` and a code, never receives the CheerLights color).
+Colors wrong (red shows as green): change the color order.
+Board keeps restarting: lower Maximum Current or give the strip its own 5 V supply with a shared ground.
+
+The same MQTT settings on one page: {{docs.wled}}
+
+## WLED on an ESP32-C3 with esptool
+
+https://cheerlights.com/wled-esp32-c3-cheerlights/
+
+Flashing WLED by hand with esptool, for scripting or offline use, on a board that already runs WLED (use install.wled.me for a blank chip).
+Tested with WLED v16.0.0 on a GLEDOPTO WLED ESP32 Mini (LED on GPIO 10, button on GPIO 9).
+
+```
+python -m esptool --port COM4 --baud 460800 write_flash 0x10000 WLED_16.0.0_ESP32-C3.bin
+```
+
+Replace COM4 with your port.
+The CheerLights MQTT settings are the same as above; WLED connects to the broker only at boot.
+
+## ESP32: the CheerLights firmware
+
+{{projects.esp32-firmware.url}} (source: {{projects.esp32-firmware.repo}})
+
+Firmware that makes an ESP32, ESP32-S3, C3, C5, C6, or H2 board with LEDs, or a LilyGO T-Display with its screen, show the CheerLights color.
+Open the install page in Chrome or Edge on a computer, plug the board in by USB, and click Install firmware; the page helps find the LED pin, then you choose Wi-Fi or Bluetooth.
+On Wi-Fi, the light gets the color itself.
+On Bluetooth, the CheerLights app for Android passes it the color.
+Home Assistant finds a Wi-Fi CheerLights light on the network.
+
+## Arduino
+
+https://cheerlights.com/arduino-library-for-cheerlights/ (source: {{libraries.arduino.repo}})
+
+The Arduino library runs on Wi-Fi Arduino boards, the ESP8266, and the ESP32; the [libraries guide](libraries.md) lists its functions.
+It reads the plain-text color name from ThingSpeak.
+`hasColorChanged()` tells a sketch when to update its LEDs.
+
+## Rust on a microcontroller
+
+{{libraries.rust.repo}}
+
+With no features, the `cheerlights` crate is `no_std` and allocates nothing.
+It builds for the ESP32-C3 (`riscv32imc-unknown-none-elf`), the RP2350 (`thumbv8m.main-none-eabihf`), and the RP2040 (`thumbv6m-none-eabi`) with the standard Rust toolchain, and for the ESP32 and ESP32-S3 (`xtensa-esp32-none-elf`, `xtensa-esp32s3-none-elf`) with Espressif's toolchain from `espup`: `cargo +esp build --target xtensa-esp32s3-none-elf -Zbuild-std=core`.
+
+```toml
+[dependencies]
+cheerlights = { version = "{{libraries.rust.version}}", default-features = false }
+```
+
+The board brings its own Wi-Fi and its own HTTP or MQTT client; the crate parses what they receive:
+
+- `cheerlights::mqtt::parse(topic, payload)`: the RGB value in a message on any CheerLights topic, name or HEX.
+- `cheerlights::feed::parse_entry(body)`: the color, HEX, and time in `feeds/last.json`.
+- `cheerlights::feed::parse_last_name(body)`: the color in `field/1/last.txt`.
+- `Rgb`'s `r`, `g`, and `b`: the values an RGB LED or a NeoPixel takes.
+
+## Raspberry Pi Pico W and MicroPython
+
+https://cheerlights.com/cheerlights-raspberry-pi-pico-w-micropython/ (code: https://github.com/cheerlights/raspberry-pi-pico-w)
+
+A Pico W running MicroPython, programmed from Thonny, that reads the CheerLights color from ThingSpeak and lights a Pimoroni Galactic Unicorn.
+Hold BOOTSEL while plugging the Pico W in, and copy the MicroPython UF2 file that fits your setup: a bare Pico W, or one on a display such as the Galactic Unicorn (the guide links Pimoroni's UF2 files). Then save `WIFI_CONFIG.py` with your 2.4 GHz network, plus `network_manager.py`, on the Pico:
+
+```
+SSID = "change"
+PSK = "change"
+COUNTRY = "US"
+```
+
+`network_test.py` checks the connection and prints the latest CheerLights HEX value; `cheerlights_galactic_unicorn_basic.py` lights the display.
+For Halloween, a glowing skull with Pimoroni's Wireless Plasma Kit (a Pico W on board): https://cheerlights.com/make-your-own-cheerlights-display-for-halloween-fearlights/
+
+## Text on an LED matrix
+
+{{projects.pixel-font.repo}}
+
+For scrolling words on a matrix or a small screen, the CheerLights Pixel Font is a 5 by 7 font with accented letters and symbols such as a heart, a pumpkin, and a string of lights.
+It comes as a C header for Arduino and ESP32 (`dist/c/cheerlights_pixel.h`), a MicroPython module, a BDF font for CircuitPython, a Python package, and TrueType and web fonts.
+Since version 0.9.0, the CheerLights ESP32 firmware scrolls its words in this font.
+
+## More examples
+
+{{examples_links}}
+
+## Bluetooth
+
+{{bluetooth.profile}}
+
+A Bluetooth light gets the color from the CheerLights app for Android instead of from Wi-Fi.
+The CheerLights BLE profile, version {{bluetooth.protocol_version}}, specifies the GATT service, the color frame, and the brightness, effect, and text characteristics; a light that follows it works with the app.
+Test every format against [`ble-vectors.json`]({{bluetooth.vectors}}).
+The CheerLights ESP32 firmware is the reference implementation.

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cheerlights": {
+      "type": "http",
+      "url": "https://cheerlights.com/mcp"
+    }
+  }
+}
