@@ -36,6 +36,7 @@ curl https://api.thingspeak.com/channels/1417/feeds/last.json
 - History, every change with its time: https://api.thingspeak.com/channels/1417/feeds.json (also `.xml`); add `?results=N` for up to 8000 entries, oldest first.
 
 In the history, entries from before 2015 have no `field2`, and some 2017 HEX values are uppercase.
+Older entries name oldlace by its original name, `warmwhite` (`#fdf5e6`): the feed used only `warmwhite` until 2014, both names from January 2014, and only `oldlace` since 29 October 2018.
 
 ### Adafruit IO
 
@@ -117,6 +118,7 @@ This guide covers how to build something that follows the color: a light, a scre
   Use the HEX the feed publishes, or the HEX in `colors.json`, instead of a color table from memory.
 - Names arrive in lowercase.
   Compare them ignoring case, and read "Old Lace", "old-lace", and "oldlace" as `oldlace`.
+  Read `warmwhite` as `oldlace` too: it is the color's original name, changed to oldlace to match the HTML color name, and older history and older code still use it.
 - Times are UTC.
 - Reading is free and needs no account or key.
 - There is no public API for setting the color.
@@ -199,7 +201,7 @@ They are meant to offer the same features under each language's own names, and t
 | Current color | yes | yes | yes | yes | name and HEX, by callback | yes |
 | History | yes | times as text | yes | no | no | yes |
 | Palette | yes | name and HEX | HEX and RGB | no | no | name to HEX, with green as `#00FF00` |
-| Name and HEX helpers | yes | yes | yes | RGB and HSV of the current color, with green as `0x00FF00` | no | HEX to RGB, and a name check that also accepts `warmwhite` |
+| Name and HEX helpers | yes | yes | yes | RGB and HSV of the current color, with green as `0x00FF00` | no | HEX to RGB, and a name check in any case (no spaces), which also reads `warmwhite`, oldlace's original name |
 | Sentence rule | yes | no | no | no | no | no |
 | Live changes | yes | no | `watch` polls every 15 seconds or more | no | no | no |
 | Timeouts and errors | yes | yes | yes | a timeout; a failed read keeps the last color | no | a 10 second timeout, then a warning and nothing returned for any failure |

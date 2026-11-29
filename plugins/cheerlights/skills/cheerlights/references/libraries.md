@@ -11,7 +11,7 @@ They are meant to offer the same features under each language's own names, and t
 | Current color | yes | yes | yes | yes | name and HEX, by callback | yes |
 | History | yes | times as text | yes | no | no | yes |
 | Palette | yes | name and HEX | HEX and RGB | no | no | name to HEX, with green as `#00FF00` |
-| Name and HEX helpers | yes | yes | yes | RGB and HSV of the current color, with green as `0x00FF00` | no | HEX to RGB, and a name check that also accepts `warmwhite` |
+| Name and HEX helpers | yes | yes | yes | RGB and HSV of the current color, with green as `0x00FF00` | no | HEX to RGB, and a name check in any case (no spaces), which also reads `warmwhite`, oldlace's original name |
 | Sentence rule | yes | no | no | no | no | no |
 | Live changes | yes | no | `watch` polls every 15 seconds or more | no | no | no |
 | Timeouts and errors | yes | yes | yes | a timeout; a failed read keeps the last color | no | a 10 second timeout, then a warning and nothing returned for any failure |

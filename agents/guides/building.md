@@ -12,6 +12,7 @@ This guide covers how to build something that follows the color: a light, a scre
   Use the HEX the feed publishes, or the HEX in `colors.json`, instead of a color table from memory.
 - Names arrive in lowercase.
   Compare them ignoring case, and read "Old Lace", "old-lace", and "oldlace" as `oldlace`.
+  Read `warmwhite` as `oldlace` too: it is the color's original name, changed to oldlace to match the HTML color name, and older history and older code still use it.
 - Times are UTC.
 - Reading is free and needs no account or key.
 - There is no public API for setting the color.

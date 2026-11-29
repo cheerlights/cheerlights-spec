@@ -19,6 +19,7 @@ curl {{read.thingspeak.last}}
 - History, every change with its time: {{read.thingspeak.history}} (also `.xml`); add `?results=N` for up to {{read.thingspeak.max_results}} entries, oldest first.
 
 In the history, entries from before 2015 have no `field2`, and some 2017 HEX values are uppercase.
+Older entries name oldlace by its original name, `warmwhite` (`#fdf5e6`): the feed used only `warmwhite` until 2014, both names from January 2014, and only `oldlace` since 29 October 2018.
 
 ## Adafruit IO
 

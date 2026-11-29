@@ -19,6 +19,7 @@ curl https://api.thingspeak.com/channels/1417/feeds/last.json
 - History, every change with its time: https://api.thingspeak.com/channels/1417/feeds.json (also `.xml`); add `?results=N` for up to 8000 entries, oldest first.
 
 In the history, entries from before 2015 have no `field2`, and some 2017 HEX values are uppercase.
+Older entries name oldlace by its original name, `warmwhite` (`#fdf5e6`): the feed used only `warmwhite` until 2014, both names from January 2014, and only `oldlace` since 29 October 2018.
 
 ## Adafruit IO
 

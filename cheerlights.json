@@ -135,7 +135,7 @@
       "version": "1.01",
       "install": "`cpanm CheerLights::API`",
       "docs": "https://metacpan.org/pod/CheerLights::API",
-      "features": { "current": "yes", "history": "yes", "palette": "partial: name to HEX, with green as `#00FF00`", "helpers": "partial: HEX to RGB, and a name check that also accepts `warmwhite`", "sentence_rule": "no", "live": "no", "errors": "partial: a 10 second timeout, then a warning and nothing returned for any failure", "weekly_ci": "partial: the live feed weekly, not the spec files" }
+      "features": { "current": "yes", "history": "yes", "palette": "partial: name to HEX, with green as `#00FF00`", "helpers": "partial: HEX to RGB, and a name check in any case (no spaces), which also reads `warmwhite`, oldlace's original name", "sentence_rule": "no", "live": "no", "errors": "partial: a 10 second timeout, then a warning and nothing returned for any failure", "weekly_ci": "partial: the live feed weekly, not the spec files" }
     }
   ],
   "projects": [
