@@ -63,7 +63,7 @@ The palette in order, with the ink that reads on each: [colors.json](https://raw
 ## Code
 
 - [CheerLights on GitHub](https://github.com/cheerlights): all official libraries and examples.
-- [Rust crate](https://github.com/cheerlights/cheerlights-rust-crate): `cargo add cheerlights`, version 0.1.0; on microcontrollers, a `no_std` core, built in CI for the ESP32, ESP32-S3, ESP32-C3, RP2350, and RP2040.
+- [Rust crate](https://github.com/cheerlights/cheerlights-rust-crate): `cargo add cheerlights`, version 0.1.1; on microcontrollers, a `no_std` core, built in CI for the ESP32, ESP32-S3, ESP32-C3, RP2350, and RP2040.
 - [Python package](https://github.com/cheerlights/cheerlights-python-package): `pip install cheerlights-api`, version 0.2.0.
 - [MATLAB package](https://github.com/cheerlights/cheerlights-matlab-package): `mpminstall("cheerlights.mltbx", Prompt=false)` with `cheerlights.mltbx` from the latest release, version 1.0.0.
 - [Arduino library](https://github.com/cheerlights/cheerlights-arduino-library): `CheerLights` in the Arduino Library Manager, version 1.0.5; on microcontrollers, Wi-Fi Arduino boards, the ESP8266, and the ESP32.
