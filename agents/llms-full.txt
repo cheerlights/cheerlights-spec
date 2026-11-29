@@ -529,10 +529,13 @@ Ready-made ways to show the CheerLights color, and the servers that let an AI as
 https://cheerlights.com/cheerlights-home-assistant/ (source and full tutorial: https://github.com/cheerlights/cheerlights-home-assistant)
 
 The CheerLights integration adds the color as a sensor (with HEX and RGB values and the time it was set, over MQTT), a Follow switch that changes the lights you pick to each new color (by default only lights that are already on), and CheerLights ESP32 lights as devices.
+A picked light that comes on later, such as a porch bulb on a timer, takes the current color as it comes on.
+Each CheerLights light's device page has an Animation list with the light's own animations by name; an automation can set it with `select.select_option`.
+
 On Home Assistant 2026.11 or later, open Settings, Marketplace, Add from link, and paste https://github.com/cheerlights/cheerlights-home-assistant.
 On 2026.3 to 2026.10, add the same link in HACS under Custom repositories, type Integration.
 Download CheerLights, restart Home Assistant, then add the integration under Settings, Devices and services.
-It needs Home Assistant 2026.3 or later.
+Version 0.3.0 needs Home Assistant 2026.3 or later.
 
 ### A web page: JavaScript widgets
 

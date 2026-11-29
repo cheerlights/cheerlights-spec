@@ -153,7 +153,7 @@
       "name": "Home Assistant integration",
       "repo": "https://github.com/cheerlights/cheerlights-home-assistant",
       "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-home-assistant", "url": "https://github.com/cheerlights/cheerlights-home-assistant/releases/latest" },
-      "version": "0.2.1",
+      "version": "0.3.0",
       "url": "https://cheerlights.com/cheerlights-home-assistant/",
       "about": "the color as a sensor, a Follow switch for your lights, and CheerLights ESP32 lights as devices"
     },

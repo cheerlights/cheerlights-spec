@@ -15,7 +15,8 @@ uv run tools/freshness.py --only versions,live  # some of them: repos, versions,
   spec's answer for the 20 shared vectors.
 - feeds: ThingSpeak and every MQTT topic in cheerlights.json give a palette color.
 
-Set GITHUB_TOKEN to raise GitHub's rate limit for the release lookups. Exits 1 when any check fails.
+Set GITHUB_TOKEN to raise GitHub's rate limit; links to GitHub repositories, files, and folders are checked through
+the GitHub API, because GitHub answers 503 at random to page loads without a login. Exits 1 when any check fails.
 """
 import json
 import os
@@ -70,10 +71,7 @@ def latest(registry):
     if kind == "cpan":
         s, body, _ = get(f"https://fastapi.metacpan.org/v1/module/{pkg}")
         return str(json.loads(body)["version"]) if s == 200 else None
-    headers = {"Accept": "application/vnd.github+json"}
-    if os.environ.get("GITHUB_TOKEN"):
-        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
-    s, body, _ = get(f"https://api.github.com/repos/{pkg}/releases/latest", headers)
+    s, body, _ = get(f"https://api.github.com/repos/{pkg}/releases/latest", github_headers())
     return json.loads(body)["tag_name"].removeprefix("v") if s == 200 else None
 
 
@@ -94,17 +92,48 @@ def links():
     return sorted(u.rstrip(".,;:") for u in found)
 
 
+GITHUB_PAGE = re.compile(r"https://github\.com/([^/#?]+)/([^/#?]+?)(?:\.git)?/?(?:/(blob|tree)/([^/#?]+)(/[^#?]*)?|/releases/latest)?/?(?:[#?].*)?$")
+
+
+def github_api(url):
+    """The GitHub API address that answers for a repository, file, folder, or latest-release link, or None.
+
+    GitHub answers 503 at random to page loads without a login, so these links are checked through the API with the
+    workflow's token instead.
+    """
+    m = GITHUB_PAGE.match(url)
+    if not m:
+        return None
+    owner, repo, kind, ref, path = m.groups()
+    base = f"https://api.github.com/repos/{owner}/{repo}"
+    if url.split("#")[0].rstrip("/").endswith("/releases/latest"):
+        return f"{base}/releases/latest"
+    if kind:
+        return f"{base}/contents{(path or '').rstrip('/')}?ref={ref}"
+    return base
+
+
+def github_headers():
+    headers = {"Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    return headers
+
+
 def check_links():
     urls = links()
     for url in urls:
         if url.startswith("https://cheerlights.com/mcp") and url.rstrip("/").endswith("/mcp"):
             continue  # a POST endpoint; the mcp check covers it
-        s, _, _ = get(url, {"Accept": "text/html,application/json,*/*"})
-        if s == 429 or s >= 500 or s == 0:
-            time.sleep(5)
-            s, _, _ = get(url, {"Accept": "text/html,application/json,*/*"})
+        api = github_api(url)
+        target, headers = (api, github_headers()) if api else (url, {"Accept": "text/html,application/json,*/*"})
+        for wait in (5, 20, None):
+            s, _, _ = get(target, headers)
+            if not (s == 429 or s >= 500 or s == 0) or wait is None:
+                break
+            time.sleep(wait)
         if not 200 <= s < 400:
-            fail("links", f"{url} answered {s or 'nothing'}")
+            fail("links", f"{url} answered {s or 'nothing'}" + (f" (through {api})" if api else ""))
     print(f"links: {len(urls)} checked")
 
 
