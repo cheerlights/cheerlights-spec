@@ -12,7 +12,7 @@ uv run tools/freshness.py --only versions,live  # some of them: repos, versions,
 - links: every https link in cheerlights.json and the generated files answers without an error.
 - live: cheerlights.com/llms.txt and llms-full.txt are the files in agents/.
 - mcp: the hosted MCP server lists the tools and guides cheerlights.json names, and its sentence tool gives the
-  spec's answer for the 20 shared vectors.
+  spec's answer for every shared vector in message-vectors.json.
 - feeds: ThingSpeak and every MQTT topic in cheerlights.json give a palette color.
 
 Set GITHUB_TOKEN to raise GitHub's rate limit; links to GitHub repositories, files, and folders are checked through

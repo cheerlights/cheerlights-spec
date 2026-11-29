@@ -35,7 +35,7 @@ The palette in order, with the ink that reads on each: [colors.json]({{spec_raw}
 
 - [Building with CheerLights]({{guide_url:building}}): the patterns for a light, app, or library that follows the color (MQTT with the retained color first, the published HEX values, polling limits, which library fits).
 - [CheerLights spec]({{spec}}): the files every library tests against, including the palette, the sentence rule's test vectors, and the facts this file is built from ([cheerlights.json]({{spec_raw}}/cheerlights.json)).
-- [Sentence rule]({{guide_url:sentence-rule}}): how a sentence such as "green with envy" names a color, with 4,070 test vectors.
+- [Sentence rule]({{guide_url:sentence-rule}}): how a sentence such as "green with envy" names a color, with {{vectors_total}} test vectors.
 - [CheerLights BLE profile]({{bluetooth.profile}}): how a phone sends the color to a Bluetooth light, with [test vectors]({{bluetooth.vectors}}).
 - [Agent skill]({{spec}}/tree/main/plugins/cheerlights): these guides as a skill for coding agents.
   In Claude Code: `{{agents.plugin.install}}`.

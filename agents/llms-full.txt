@@ -89,7 +89,7 @@ Each of these posts changes the color:
 
 - `#cheerlights red`
 - `@cheerlights.bsky.social Turn it blue.`
-- `#cheerlights old lace` (oldlace works as one word or two)
+- `#cheerlights old lace` (oldlace works as one word or two, or as "warm white", its original name)
 - `#cheerlights red then green then blue` (the colors play in the order written, about five seconds apart)
 - a reply of `pink` to a post from @cheerlights.bsky.social
 
@@ -118,7 +118,7 @@ This guide covers how to build something that follows the color: a light, a scre
   Use the HEX the feed publishes, or the HEX in `colors.json`, instead of a color table from memory.
 - Names arrive in lowercase.
   Compare them ignoring case, and read "Old Lace", "old-lace", and "oldlace" as `oldlace`.
-  Read `warmwhite` as `oldlace` too: it is the color's original name, changed to oldlace to match the HTML color name, and older history and older code still use it.
+  Read "warmwhite" and "warm white" as `oldlace` too: it is the color's original name, changed to oldlace to match the HTML color name (back then a color had to be one word), and older history and older code still use it. Anything you publish says `oldlace`.
 - Times are UTC.
 - Reading is free and needs no account or key.
 - There is no public API for setting the color.
@@ -168,7 +168,7 @@ For a new library or app, copy `colors.json` and `message-vectors.json` from the
 To turn a chat message or a post into a color, use the sentence rule: the palette names that appear as whole words, in any case, in order, each once.
 "green with envy" names green; "evergreen trees" names none.
 Don't write a regular expression from scratch.
-Use the Rust crate, or implement the rule from the [sentence rule guide](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/sentence-rule.md) and test it against all 20 vectors in `message-vectors.json` and the 4,050 in `message-vectors-extra.json`.
+Use the Rust crate, or implement the rule from the [sentence rule guide](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/sentence-rule.md) and test it against all 23 vectors in `message-vectors.json` and the 4,068 in `message-vectors-extra.json`.
 
 ### Pick the hardware path
 
@@ -362,6 +362,7 @@ The Bluesky bridge, the CheerLights app, and the Rust crate use this rule, so a 
 
 - The 11 palette names, in any case, as whole words: red, green, blue, cyan, white, oldlace, purple, magenta, yellow, orange, pink.
 - "old lace" with any run of spaces or hyphens between the words, or none, is `oldlace`.
+- So is "warm white", written the same ways ("warmwhite", "Warm-White"): it is oldlace's original name, from when a color had to be one word. It is always reported as `oldlace`, the only name the feeds publish, so "warm white" names oldlace and not white.
 - A letter, digit, or underscore next to a name joins it to the word, so "evergreen", "redwood", "greenish", and "red2" name no color.
 - Hyphens, `#`, punctuation, emoji, and accents written as separate combining marks do not join, so "#red" and "red!" name red, and "red-orange" names red and orange.
 - Each color is reported once, as its palette name, in the order it first appears.
@@ -369,7 +370,7 @@ The Bluesky bridge, the CheerLights app, and the Rust crate use this rule, so a 
 The reference is a Python regular expression, in [`tools/message_vectors.py`](https://github.com/cheerlights/cheerlights-spec/blob/main/tools/message_vectors.py):
 
 ```python
-PATTERNS = {c: (c if c != "oldlace" else r"old[\s-]*lace") for c in PALETTE}
+PATTERNS = {c: (c if c != "oldlace" else r"old[\s-]*lace|warm[\s-]*white") for c in PALETTE}
 RULE = re.compile(r"\b(" + "|".join(PATTERNS.values()) + r")\b", re.IGNORECASE)
 ```
 
@@ -385,13 +386,14 @@ Report the palette name that matched, not the matched text lowercased: lowercasi
 Walk the text one character at a time.
 At each position whose previous character is not a word character, try the palette names in order.
 A name matches when each of its letters folds to the next character, and the character after the match is not a word character.
-For oldlace, match "old", skip any run of spaces and hyphens, then match "lace".
+For oldlace, match "old", skip any run of spaces and hyphens, then match "lace"; or match "warm", skip any run of spaces and hyphens, then match "white".
+The match starts at "warm", before "white" could, and the walk continues after it, so "warm white" reports oldlace alone.
 On a match, add the color if it is new, and continue after the match; otherwise move on one character.
 
 ### Test it
 
-- [`message-vectors.json`](https://raw.githubusercontent.com/cheerlights/cheerlights-spec/main/message-vectors.json): 20 sentences and the colors each names.
-- [`message-vectors-extra.json`](https://raw.githubusercontent.com/cheerlights/cheerlights-spec/main/message-vectors-extra.json): 4,050 more at the edges of the rule (case folding, word boundaries, spacing inside "old lace"), generated from the reference.
+- [`message-vectors.json`](https://raw.githubusercontent.com/cheerlights/cheerlights-spec/main/message-vectors.json): 23 sentences and the colors each names.
+- [`message-vectors-extra.json`](https://raw.githubusercontent.com/cheerlights/cheerlights-spec/main/message-vectors-extra.json): 4,068 more at the edges of the rule (case folding, word boundaries, spacing inside "old lace" and "warm white"), generated from the reference.
 
 ```json
 {"text": "green with envy", "colors": ["green"]}

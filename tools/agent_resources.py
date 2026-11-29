@@ -101,9 +101,14 @@ def tables(facts, colors):
         if "microcontroller" in l:
             line += f"; on microcontrollers, {l['microcontroller']}"
         short.append(line + ".")
+    shared = len(json.loads((ROOT / "message-vectors.json").read_text(encoding="utf-8"))["vectors"])
+    extra = len(json.loads((ROOT / "message-vectors-extra.json").read_text(encoding="utf-8"))["vectors"])
     return {
         "summary": facts["summary"],
         "spec_raw": RAW,
+        "vectors_shared": f"{shared:,}",
+        "vectors_extra": f"{extra:,}",
+        "vectors_total": f"{shared + extra:,}",
         "palette_names": ", ".join(c["name"] for c in colors),
         "palette_hex": ", ".join(f"{c['name']} ({c['hex']})" for c in colors),
         "mqtt_topics": "\n".join(f"- `{t['topic']}`: {t['note']}" for t in facts["read"]["mqtt"]["topics"]),

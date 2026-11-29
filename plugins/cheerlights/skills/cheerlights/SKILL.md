@@ -17,7 +17,7 @@ This guide covers how to build something that follows the color: a light, a scre
   Use the HEX the feed publishes, or the HEX in `colors.json`, instead of a color table from memory.
 - Names arrive in lowercase.
   Compare them ignoring case, and read "Old Lace", "old-lace", and "oldlace" as `oldlace`.
-  Read `warmwhite` as `oldlace` too: it is the color's original name, changed to oldlace to match the HTML color name, and older history and older code still use it.
+  Read "warmwhite" and "warm white" as `oldlace` too: it is the color's original name, changed to oldlace to match the HTML color name (back then a color had to be one word), and older history and older code still use it. Anything you publish says `oldlace`.
 - Times are UTC.
 - Reading is free and needs no account or key.
 - There is no public API for setting the color.
@@ -67,7 +67,7 @@ For a new library or app, copy `colors.json` and `message-vectors.json` from the
 To turn a chat message or a post into a color, use the sentence rule: the palette names that appear as whole words, in any case, in order, each once.
 "green with envy" names green; "evergreen trees" names none.
 Don't write a regular expression from scratch.
-Use the Rust crate, or implement the rule from the [sentence rule guide](references/sentence-rule.md) and test it against all 20 vectors in `message-vectors.json` and the 4,050 in `message-vectors-extra.json`.
+Use the Rust crate, or implement the rule from the [sentence rule guide](references/sentence-rule.md) and test it against all 23 vectors in `message-vectors.json` and the 4,068 in `message-vectors-extra.json`.
 
 ## Pick the hardware path
 

@@ -9,8 +9,8 @@ uv run tools/message_vectors.py --check   # fail if message-vectors.json or the 
 
 `RULE` is the reference for the rule every CheerLights library implements: a Python regular expression, so "a whole
 word" means what Python's `\b` means, with Unicode 16.0 (Python 3.14).
-The output has hand-picked cases at the edges of the rule (case folding, word boundaries, spacing inside "old lace")
-and a fixed-seed set of random sentences, so each library is checked against the reference on thousands of inputs.
+The output has hand-picked cases at the edges of the rule (case folding, word boundaries, spacing inside "old lace"
+and "warm white") and a fixed-seed set of random sentences, so each library is checked against the reference on thousands of inputs.
 """
 import json
 import random
@@ -21,7 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 PALETTE = ["red", "green", "blue", "cyan", "white", "oldlace", "purple", "magenta", "yellow", "orange", "pink"]
-PATTERNS = {c: (c if c != "oldlace" else r"old[\s-]*lace") for c in PALETTE}
+# oldlace is also written as two words, and by its original name, warm white; either way it is reported as oldlace,
+# the only name the feeds publish.
+PATTERNS = {c: (c if c != "oldlace" else r"old[\s-]*lace|warm[\s-]*white") for c in PALETTE}
 RULE = re.compile(r"\b(" + "|".join(PATTERNS.values()) + r")\b", re.IGNORECASE)
 
 
@@ -46,10 +48,14 @@ EDGES = [
     "red green", "über-red", "RED/GREEN", "red.green", "blue's", "cyaǹ", "कred", "redा",
     "あred", "red一", "Ⅳred", "redⅠ", "ｒｅｄ", "Red, RED, red", "magentaish", "pink pink pink", "yellow-orange",
     "purple\ngreen", "white\tblue", "oldlace oldlace old lace", "redgreen", "greenred", " ", "\u0000red", "red\u0000",
+    "warm white", "warmwhite", "Warm White", "WARM-WHITE", "warm - white", "warm_white", "warm whiteness",
+    "warmer white", "warm white and white", "white then warm white", "old lace or warm white", "warm\twhite",
+    "warm\nwhite", "warm　white", "a warm white glow", "warm", "warm red", "WARM WHİTE",
 ]
 WORDS = PALETTE + ["old lace", "old-lace", "Old Lace", "RED", "Green", "bLuE", "reds", "greener", "lace", "old", "envy",
-                   "with", "the", "PİNK", "pınk", "PINK"]
-JOIN = [" ", "", "-", "_", ", ", ".", "!", " ", "　", "́", "ͅ", "é", "2", "\U0001f384", "\t", "#", "'", "\x1f"]
+                   "with", "the", "PİNK", "pınk", "PINK",
+                   "warm white", "warmwhite", "Warm-White", "warm", "WARM WHITE"]
+JOIN =[" ", "", "-", "_", ", ", ".", "!", " ", "　", "́", "ͅ", "é", "2", "\U0001f384", "\t", "#", "'", "\x1f"]
 
 
 def main():
