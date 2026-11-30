@@ -66,7 +66,7 @@ Each of these posts changes the color:
 
 - `#cheerlights red`
 - `@cheerlights.bsky.social Turn it blue.`
-- `#cheerlights old lace` (oldlace works as one word or two, or as "warm white", its original name)
+- `#cheerlights old lace` (oldlace works as one word or two)
 - `#cheerlights red then green then blue` (the colors play in the order written, about five seconds apart)
 - a reply of `pink` to a post from @cheerlights.bsky.social
 
