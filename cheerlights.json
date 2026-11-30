@@ -98,7 +98,7 @@
       "language": "MATLAB",
       "repo": "https://github.com/cheerlights/cheerlights-matlab-package",
       "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-matlab-package", "url": "https://github.com/cheerlights/cheerlights-matlab-package/releases/latest" },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "install": "`mpminstall(\"cheerlights.mltbx\", Prompt=false)` with `cheerlights.mltbx` from the latest release",
       "docs": "https://github.com/cheerlights/cheerlights-matlab-package",
       "features": { "current": "yes", "history": "yes", "palette": "partial: HEX and RGB", "helpers": "yes", "sentence_rule": "no", "live": "partial: `watch` polls every 15 seconds or more", "errors": "yes", "weekly_ci": "no" }
@@ -109,7 +109,7 @@
       "language": "C++ (Arduino)",
       "repo": "https://github.com/cheerlights/cheerlights-arduino-library",
       "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-arduino-library", "url": "https://github.com/cheerlights/cheerlights-arduino-library/releases/latest" },
-      "version": "1.0.5",
+      "version": "1.0.6",
       "install": "`CheerLights` in the Arduino Library Manager",
       "docs": "https://cheerlights.com/arduino-library-for-cheerlights/",
       "microcontroller": "Wi-Fi Arduino boards, the ESP8266, and the ESP32",
