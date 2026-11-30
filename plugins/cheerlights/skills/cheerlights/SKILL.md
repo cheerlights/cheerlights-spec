@@ -60,6 +60,7 @@ Old entries are not uniform: before 2015 `field2` is empty, and some 2017 HEX va
 - Perl: the [Perl module](https://github.com/cheerlights/cheerlights-perl-module), `cpanm CheerLights::API`.
 
 The [libraries guide](references/libraries.md) compares what each one covers.
+[cheerlights.github.io](https://cheerlights.github.io/) lists every library and project in the CheerLights organization, with its current version.
 For a new library or app, copy `colors.json` and `message-vectors.json` from the [CheerLights spec](https://github.com/cheerlights/cheerlights-spec) into its tests, and fail CI when a copy differs from the spec repository.
 
 ## Find the color named in a sentence

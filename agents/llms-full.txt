@@ -10,6 +10,8 @@ The short form, with links only, is https://cheerlights.com/llms.txt.
 CheerLights is a free IoT project for beginners and makers: a global network of lights that all show the same color, and anyone can change that color.
 Hans Scharler started it in 2011 (https://cheerlights.com/the-cheerlights-origin-story/).
 Reading the color is free and needs no account or key, so any light, screen, or program that can load a web address or subscribe to MQTT can follow it.
+Every open source CheerLights project is in the CheerLights organization on GitHub, https://github.com/cheerlights.
+Start at https://cheerlights.github.io/, the CheerLights page on GitHub, with the live color, every way to build a light or read the color in your code, and each project's current version.
 
 How it works: the CheerLights service listens for colors on Discord and Bluesky.
 When someone sets one of the eleven colors, the service updates ThingSpeak channel 1417, the cheerlights feeds on Adafruit IO, and the CheerLights MQTT broker.
@@ -161,6 +163,7 @@ Old entries are not uniform: before 2015 `field2` is empty, and some 2017 HEX va
 - Perl: the [Perl module](https://github.com/cheerlights/cheerlights-perl-module), `cpanm CheerLights::API`.
 
 The [libraries guide](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/libraries.md) compares what each one covers.
+[cheerlights.github.io](https://cheerlights.github.io/) lists every library and project in the CheerLights organization, with its current version.
 For a new library or app, copy `colors.json` and `message-vectors.json` from the [CheerLights spec](https://github.com/cheerlights/cheerlights-spec) into its tests, and fail CI when a copy differs from the spec repository.
 
 ### Find the color named in a sentence
@@ -597,4 +600,5 @@ A plugin that shows and animates the current color on Stream Deck keys.
 - The spec and the facts this file is built from: https://github.com/cheerlights/cheerlights-spec
 - Live stream on Twitch: https://www.twitch.tv/cheerlights
 - Blog, projects and news: https://cheerlights.com/blog/
+- Every project and library, with current versions: https://cheerlights.github.io/
 - Code: https://github.com/cheerlights

@@ -50,6 +50,7 @@ Old entries are not uniform: before 2015 `field2` is empty, and some 2017 HEX va
 {{libraries_short}}
 
 The [libraries guide](libraries.md) compares what each one covers.
+[cheerlights.github.io]({{front_door.url}}) lists every library and project in the CheerLights organization, with its current version.
 For a new library or app, copy `colors.json` and `message-vectors.json` from the [CheerLights spec]({{spec}}) into its tests, and fail CI when a copy differs from the spec repository.
 
 ## Find the color named in a sentence

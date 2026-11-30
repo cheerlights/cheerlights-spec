@@ -10,6 +10,8 @@ The short form, with links only, is {{agents.llms}}.
 CheerLights is a free IoT project for beginners and makers: a global network of lights that all show the same color, and anyone can change that color.
 Hans Scharler started it in 2011 (https://cheerlights.com/the-cheerlights-origin-story/).
 Reading the color is free and needs no account or key, so any light, screen, or program that can load a web address or subscribe to MQTT can follow it.
+Every open source CheerLights project is in the CheerLights organization on GitHub, {{github}}.
+Start at {{front_door.url}}, {{front_door.about}}.
 
 How it works: the CheerLights service listens for colors on Discord and Bluesky.
 When someone sets one of the eleven colors, the service updates ThingSpeak channel {{read.thingspeak.channel}}, the cheerlights feeds on Adafruit IO, and the CheerLights MQTT broker.
@@ -35,4 +37,5 @@ Devices and apps read or subscribe to any of them and show the latest color, usu
 - The spec and the facts this file is built from: {{spec}}
 - Live stream on Twitch: {{docs.twitch}}
 - Blog, projects and news: {{docs.blog}}
+- Every project and library, with current versions: {{front_door.url}}
 - Code: {{github}}

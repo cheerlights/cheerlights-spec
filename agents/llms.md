@@ -2,6 +2,9 @@
 
 > {{summary}}
 
+Every open source CheerLights project is in the CheerLights organization on GitHub, {{github}}.
+Start at [cheerlights.github.io]({{front_door.url}}), {{front_door.about}}.
+
 The current color has two forms: a name (for example `red`) and a HEX value (for example `#ff0000`).
 All feeds below carry the same color at the same time.
 For real-time updates, subscribe over MQTT instead of polling.
@@ -56,6 +59,7 @@ The palette in order, with the ink that reads on each: [colors.json]({{spec_raw}
 
 ## Code
 
+- [cheerlights.github.io]({{front_door.url}}): {{front_door.about}}.
 - [CheerLights on GitHub]({{github}}): all official libraries and examples.
 {{libraries_links}}
 {{projects_links}}

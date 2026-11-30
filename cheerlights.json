@@ -5,6 +5,11 @@
   "summary": "CheerLights is a global network of lights that all show the same color. Anyone sets the color on the CheerLights Discord or by posting on Bluesky, and the current color is published to ThingSpeak, Adafruit IO, and an MQTT broker. Reading the color is free and needs no key. Started in 2011 by Hans Scharler as a \"Hello, World\" for learning IoT.",
   "site": "https://cheerlights.com",
   "github": "https://github.com/cheerlights",
+  "front_door": {
+    "url": "https://cheerlights.github.io/",
+    "repo": "https://github.com/cheerlights/cheerlights.github.io",
+    "about": "the CheerLights page on GitHub, with the live color, every way to build a light or read the color in your code, and each project's current version"
+  },
   "spec": "https://github.com/cheerlights/cheerlights-spec",
   "palette": "colors.json",
   "read": {
@@ -212,7 +217,6 @@
   ],
   "unlisted": [
     { "repo": "https://github.com/cheerlights/.github", "reason": "the organization's profile page" },
-    { "repo": "https://github.com/cheerlights/cheerlights.github.io", "reason": "the organization's landing page, which links to everything here" },
     { "repo": "https://github.com/cheerlights/cheerlights-matrix", "reason": "empty, no README" },
     { "repo": "https://github.com/cheerlights/cheerlights-websocket-widgets", "reason": "a 2022 demo; the JavaScript widgets replace it" },
     { "repo": "https://github.com/cheerlights/cheerlights-discord-bot", "reason": "a bot that sets the color; left out for now (Hans, 2026-11-29)" },

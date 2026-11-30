@@ -2,6 +2,9 @@
 
 > CheerLights is a global network of lights that all show the same color. Anyone sets the color on the CheerLights Discord or by posting on Bluesky, and the current color is published to ThingSpeak, Adafruit IO, and an MQTT broker. Reading the color is free and needs no key. Started in 2011 by Hans Scharler as a "Hello, World" for learning IoT.
 
+Every open source CheerLights project is in the CheerLights organization on GitHub, https://github.com/cheerlights.
+Start at [cheerlights.github.io](https://cheerlights.github.io/), the CheerLights page on GitHub, with the live color, every way to build a light or read the color in your code, and each project's current version.
+
 The current color has two forms: a name (for example `red`) and a HEX value (for example `#ff0000`).
 All feeds below carry the same color at the same time.
 For real-time updates, subscribe over MQTT instead of polling.
@@ -62,6 +65,7 @@ The palette in order, with the ink that reads on each: [colors.json](https://raw
 
 ## Code
 
+- [cheerlights.github.io](https://cheerlights.github.io/): the CheerLights page on GitHub, with the live color, every way to build a light or read the color in your code, and each project's current version.
 - [CheerLights on GitHub](https://github.com/cheerlights): all official libraries and examples.
 - [Rust crate](https://github.com/cheerlights/cheerlights-rust-crate): `cargo add cheerlights`, version 0.1.2; on microcontrollers, a `no_std` core, built in CI for the ESP32, ESP32-S3, ESP32-C3, RP2350, and RP2040.
 - [Python package](https://github.com/cheerlights/cheerlights-python-package): `pip install cheerlights-api`, version 0.2.0.

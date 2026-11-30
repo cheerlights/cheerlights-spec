@@ -4,7 +4,7 @@
   "title": "CheerLights facts",
   "type": "object",
   "additionalProperties": false,
-  "required": ["about", "name", "summary", "site", "github", "spec", "palette", "read", "set", "sentence_rule", "bluetooth", "features", "libraries", "projects", "examples", "unlisted", "agents", "docs"],
+  "required": ["about", "name", "summary", "site", "github", "front_door", "spec", "palette", "read", "set", "sentence_rule", "bluetooth", "features", "libraries", "projects", "examples", "unlisted", "agents", "docs"],
   "$defs": {
     "url": { "type": "string", "pattern": "^https://" },
     "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$" },
@@ -27,6 +27,17 @@
     "summary": { "type": "string", "minLength": 20 },
     "site": { "$ref": "#/$defs/url" },
     "github": { "$ref": "#/$defs/url" },
+    "front_door": {
+      "description": "The page to start from: it links every project and library in the organization.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "repo", "about"],
+      "properties": {
+        "url": { "$ref": "#/$defs/url" },
+        "repo": { "$ref": "#/$defs/url" },
+        "about": { "type": "string", "minLength": 20 }
+      }
+    },
     "spec": { "$ref": "#/$defs/url" },
     "palette": { "const": "colors.json" },
     "read": {
