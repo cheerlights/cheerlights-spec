@@ -80,6 +80,7 @@ The palette in order, with the ink that reads on each: [colors.json](https://raw
 - [JavaScript widgets](https://github.com/cheerlights/cheerlights-javascript-widgets): embeddable web widgets (https://cheerlights.com/cheerlights-javascript-widgets/).
 - [Stream Deck plugin](https://marketplace.elgato.com/product/cheerlights-92a7e529-1b18-40ac-baa9-64c13b6bf201): shows and animates the current color on Elgato Stream Deck keys.
 - [CheerLights Pixel Font](https://github.com/cheerlights/cheerlights-pixel-font): a 5 by 7 pixel font for LED matrices, small screens, and terminals, as a C header for Arduino and ESP32, a MicroPython module, a BDF font for CircuitPython, a Python package (`pip install cheerlights-pixel-font`), and TrueType and web fonts.
+- [CheerLights for Pimoroni Plasma](https://github.com/cheerlights/cheerlights-plasma): a guided terminal setup (`uvx cheerlights-plasma`) that turns a Pimoroni Plasma Stick 2040 W or Plasma 2350 W and its LED string into a CheerLights light (https://cheerlights.com/cheerlights-plasma-stick/).
 - [WLED on the ESP32-C3](https://github.com/cheerlights/WLED-ESP32-C3): flashing WLED onto an ESP32-C3 with esptool and pointing it at the CheerLights broker (https://cheerlights.com/wled-esp32-c3-cheerlights/).
 
 Earlier examples that still work as references for their boards:

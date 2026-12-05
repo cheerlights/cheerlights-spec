@@ -158,7 +158,7 @@
       "name": "Home Assistant integration",
       "repo": "https://github.com/cheerlights/cheerlights-home-assistant",
       "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-home-assistant", "url": "https://github.com/cheerlights/cheerlights-home-assistant/releases/latest" },
-      "version": "0.3.0",
+      "version": "0.3.1",
       "url": "https://cheerlights.com/cheerlights-home-assistant/",
       "about": "the color as a sensor, a Follow switch for your lights, and CheerLights ESP32 lights as devices"
     },
@@ -199,6 +199,15 @@
       "version": "1.0.0",
       "url": "https://github.com/cheerlights/cheerlights-pixel-font",
       "about": "a 5 by 7 pixel font for LED matrices, small screens, and terminals, as a C header for Arduino and ESP32, a MicroPython module, a BDF font for CircuitPython, a Python package (`pip install cheerlights-pixel-font`), and TrueType and web fonts"
+    },
+    {
+      "id": "plasma",
+      "name": "CheerLights for Pimoroni Plasma",
+      "repo": "https://github.com/cheerlights/cheerlights-plasma",
+      "registry": { "kind": "pypi", "package": "cheerlights-plasma", "url": "https://pypi.org/project/cheerlights-plasma/" },
+      "version": "0.1.1",
+      "url": "https://cheerlights.com/cheerlights-plasma-stick/",
+      "about": "a guided terminal setup (`uvx cheerlights-plasma`) that turns a Pimoroni Plasma Stick 2040 W or Plasma 2350 W and its LED string into a CheerLights light"
     },
     {
       "id": "wled-esp32-c3",

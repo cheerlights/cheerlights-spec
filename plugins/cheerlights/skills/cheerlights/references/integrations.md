@@ -13,7 +13,7 @@ Each CheerLights light's device page has an Animation list with the light's own 
 On Home Assistant 2026.11 or later, open Settings, Marketplace, Add from link, and paste https://github.com/cheerlights/cheerlights-home-assistant.
 On 2026.3 to 2026.10, add the same link in HACS under Custom repositories, type Integration.
 Download CheerLights, restart Home Assistant, then add the integration under Settings, Devices and services.
-Version 0.3.0 needs Home Assistant 2026.3 or later.
+Version 0.3.1 needs Home Assistant 2026.3 or later.
 
 ## A web page: JavaScript widgets
 
