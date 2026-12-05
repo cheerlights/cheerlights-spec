@@ -48,7 +48,7 @@ Ask in plain words, then use the skill to help them all the way to a working res
 
 | They want | Start here |
 |---|---|
-| A light, with an ESP32 board and LEDs or a LilyGO T-Display | The install page, `https://cheerlights.github.io/cheerlights-esp32/`, which installs the CheerLights firmware from Chrome or Edge over USB. |
+| A light, with an ESP32 board and LEDs or a LilyGO T-Display | The install page, `https://cheerlights.github.io/cheerlights-firmware/`, which installs the CheerLights firmware from Chrome or Edge over USB. |
 | A light running WLED | `https://cheerlights.com/wled-esp32-c3-cheerlights/` |
 | Home Assistant | The CheerLights integration, `https://github.com/cheerlights/cheerlights-home-assistant` |
 | A web page that follows the color | CheerLights Live: `new EventSource("https://wss.cheerlights.com")` gives `{"color":"cyan","hex":"#00ffff"}` on every change, with no library. `https://github.com/cheerlights/cheerlights-live` |

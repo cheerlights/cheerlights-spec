@@ -14,7 +14,7 @@ A change here is a change to all of them.
 - [`message-vectors-extra.json`](message-vectors-extra.json): 4,068 more sentences at the edges of the rule, generated from the reference rule in [`tools/message_vectors.py`](tools/message_vectors.py).
 - [`word-characters.json`](word-characters.json): the characters the rule counts as letters and as spaces, as code point ranges, for libraries outside Python.
 - [`cheerlights.json`](cheerlights.json): the feeds, MQTT topics, ways to set the color, libraries with their versions and features, and the agent endpoints, checked against [`cheerlights.schema.json`](cheerlights.schema.json).
-- The Bluetooth light profile and its vectors live with the reference firmware: [`ble-profile.md`](https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-profile.md) and [`ble-vectors.json`](https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-vectors.json).
+- The Bluetooth light profile and its vectors live with the reference firmware: [`ble-profile.md`](https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-profile.md) and [`ble-vectors.json`](https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-vectors.json).
 
 ## The sentence rule
 

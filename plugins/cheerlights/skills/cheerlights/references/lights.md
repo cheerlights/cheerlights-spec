@@ -41,7 +41,7 @@ The CheerLights MQTT settings are the same as above; WLED connects to the broker
 
 ## ESP32: the CheerLights firmware
 
-https://cheerlights.github.io/cheerlights-esp32/ (source: https://github.com/cheerlights/cheerlights-esp32)
+https://cheerlights.github.io/cheerlights-firmware/ (source: https://github.com/cheerlights/cheerlights-firmware)
 
 Firmware that makes an ESP32, ESP32-S3, C3, C5, C6, or H2 board with LEDs, or a LilyGO T-Display with its screen, show the CheerLights color.
 Open the install page in Chrome or Edge on a computer, plug the board in by USB, and click Install firmware; the page helps find the LED pin, then you choose Wi-Fi or Bluetooth.
@@ -110,9 +110,9 @@ Since version 0.9.0, the CheerLights ESP32 firmware scrolls its words in this fo
 
 ## Bluetooth
 
-https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-profile.md
+https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-profile.md
 
 A Bluetooth light gets the color from the CheerLights app for Android instead of from Wi-Fi.
 The CheerLights BLE profile, version 1, specifies the GATT service, the color frame, and the brightness, effect, and text characteristics; a light that follows it works with the app.
-Test every format against [`ble-vectors.json`](https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-vectors.json).
+Test every format against [`ble-vectors.json`](https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-vectors.json).
 The CheerLights ESP32 firmware is the reference implementation.

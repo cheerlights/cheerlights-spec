@@ -59,8 +59,8 @@
     "reference": "tools/message_vectors.py"
   },
   "bluetooth": {
-    "profile": "https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-profile.md",
-    "vectors": "https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-vectors.json",
+    "profile": "https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-profile.md",
+    "vectors": "https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-vectors.json",
     "protocol_version": 1
   },
   "features": [
@@ -146,11 +146,11 @@
   "projects": [
     {
       "id": "esp32-firmware",
-      "name": "ESP32 firmware",
-      "repo": "https://github.com/cheerlights/cheerlights-esp32",
-      "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-esp32", "url": "https://github.com/cheerlights/cheerlights-esp32/releases/latest" },
+      "name": "CheerLights firmware",
+      "repo": "https://github.com/cheerlights/cheerlights-firmware",
+      "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-firmware", "url": "https://github.com/cheerlights/cheerlights-firmware/releases/latest" },
       "version": "0.9.0",
-      "url": "https://cheerlights.github.io/cheerlights-esp32/",
+      "url": "https://cheerlights.github.io/cheerlights-firmware/",
       "about": "an ESP32 light that follows the color over Wi-Fi or Bluetooth, installed from the browser"
     },
     {

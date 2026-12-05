@@ -175,11 +175,11 @@ Use the Rust crate, or implement the rule from the [sentence rule guide](https:/
 
 ### Pick the hardware path
 
-- No code: [WLED](https://cheerlights.com/first-cheerlights-light-wled/) on an ESP32 board, pointed at the broker, or the [CheerLights ESP32 firmware](https://cheerlights.github.io/cheerlights-esp32/) installed from the browser.
+- No code: [WLED](https://cheerlights.com/first-cheerlights-light-wled/) on an ESP32 board, pointed at the broker, or the [CheerLights ESP32 firmware](https://cheerlights.github.io/cheerlights-firmware/) installed from the browser.
 - Arduino IDE: the Arduino library on a Wi-Fi board.
 - Rust: the `cheerlights` crate's `no_std` core on an ESP32, ESP32-S3, ESP32-C3, RP2350, or RP2040.
 - MicroPython: a Raspberry Pi Pico W reading ThingSpeak.
-- Bluetooth: a light for the CheerLights Android app follows the [CheerLights BLE profile](https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-profile.md), version 1, and its [test vectors](https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-vectors.json).
+- Bluetooth: a light for the CheerLights Android app follows the [CheerLights BLE profile](https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-profile.md), version 1, and its [test vectors](https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-vectors.json).
 
 Details for each are in the [lights guide](https://github.com/cheerlights/cheerlights-spec/blob/main/plugins/cheerlights/skills/cheerlights/references/lights.md).
 
@@ -450,7 +450,7 @@ The CheerLights MQTT settings are the same as above; WLED connects to the broker
 
 ### ESP32: the CheerLights firmware
 
-https://cheerlights.github.io/cheerlights-esp32/ (source: https://github.com/cheerlights/cheerlights-esp32)
+https://cheerlights.github.io/cheerlights-firmware/ (source: https://github.com/cheerlights/cheerlights-firmware)
 
 Firmware that makes an ESP32, ESP32-S3, C3, C5, C6, or H2 board with LEDs, or a LilyGO T-Display with its screen, show the CheerLights color.
 Open the install page in Chrome or Edge on a computer, plug the board in by USB, and click Install firmware; the page helps find the LED pin, then you choose Wi-Fi or Bluetooth.
@@ -519,11 +519,11 @@ Since version 0.9.0, the CheerLights ESP32 firmware scrolls its words in this fo
 
 ### Bluetooth
 
-https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-profile.md
+https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-profile.md
 
 A Bluetooth light gets the color from the CheerLights app for Android instead of from Wi-Fi.
 The CheerLights BLE profile, version 1, specifies the GATT service, the color frame, and the brightness, effect, and text characteristics; a light that follows it works with the app.
-Test every format against [`ble-vectors.json`](https://github.com/cheerlights/cheerlights-esp32/blob/main/docs/ble-vectors.json).
+Test every format against [`ble-vectors.json`](https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-vectors.json).
 The CheerLights ESP32 firmware is the reference implementation.
 
 ## CheerLights integrations
