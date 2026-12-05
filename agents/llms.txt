@@ -73,8 +73,8 @@ The palette in order, with the ink that reads on each: [colors.json](https://raw
 - [Arduino library](https://github.com/cheerlights/cheerlights-arduino-library): `CheerLights` in the Arduino Library Manager, version 1.0.6; on microcontrollers, Wi-Fi Arduino boards, the ESP8266, and the ESP32.
 - [JavaScript library](https://github.com/cheerlights/cheerlights-javascript): a `<script>` tag from jsDelivr (no npm package), version 1.0.0.
 - [Perl module](https://github.com/cheerlights/cheerlights-perl-module): `cpanm CheerLights::API`, version 1.01.
-- [CheerLights firmware](https://github.com/cheerlights/cheerlights-firmware): an ESP32 light that follows the color over Wi-Fi or Bluetooth, installed from the browser (https://cheerlights.github.io/cheerlights-firmware/).
-- [Home Assistant integration](https://github.com/cheerlights/cheerlights-home-assistant): the color as a sensor, a Follow switch for your lights, and CheerLights ESP32 lights as devices (https://cheerlights.com/cheerlights-home-assistant/).
+- [CheerLights firmware](https://github.com/cheerlights/cheerlights-firmware): an ESP32 or ESP8266 light that follows the color over Wi-Fi or Bluetooth, installed from the browser (https://cheerlights.github.io/cheerlights-firmware/).
+- [Home Assistant integration](https://github.com/cheerlights/cheerlights-home-assistant): the color as a sensor, a Follow switch for your lights, and CheerLights firmware lights as devices (https://cheerlights.com/cheerlights-home-assistant/).
 - [MCP server](https://github.com/cheerlights/cheerlights-mcp): the code behind `uvx cheerlights-mcp`, with the full tool reference (https://pypi.org/project/cheerlights-mcp/).
 - [CheerLights Terminal](https://github.com/cheerlights/cheerlights-terminal): shows the current color in a terminal as ASCII art (https://cheerlights.com/cheerlights-terminal-live-dashboard/).
 - [JavaScript widgets](https://github.com/cheerlights/cheerlights-javascript-widgets): embeddable web widgets (https://cheerlights.com/cheerlights-javascript-widgets/).

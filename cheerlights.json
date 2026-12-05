@@ -149,9 +149,9 @@
       "name": "CheerLights firmware",
       "repo": "https://github.com/cheerlights/cheerlights-firmware",
       "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-firmware", "url": "https://github.com/cheerlights/cheerlights-firmware/releases/latest" },
-      "version": "0.9.0",
+      "version": "0.10.0",
       "url": "https://cheerlights.github.io/cheerlights-firmware/",
-      "about": "an ESP32 light that follows the color over Wi-Fi or Bluetooth, installed from the browser"
+      "about": "an ESP32 or ESP8266 light that follows the color over Wi-Fi or Bluetooth, installed from the browser"
     },
     {
       "id": "home-assistant",
@@ -160,7 +160,7 @@
       "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-home-assistant", "url": "https://github.com/cheerlights/cheerlights-home-assistant/releases/latest" },
       "version": "0.3.1",
       "url": "https://cheerlights.com/cheerlights-home-assistant/",
-      "about": "the color as a sensor, a Follow switch for your lights, and CheerLights ESP32 lights as devices"
+      "about": "the color as a sensor, a Follow switch for your lights, and CheerLights firmware lights as devices"
     },
     {
       "id": "mcp",

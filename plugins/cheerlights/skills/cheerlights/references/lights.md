@@ -39,12 +39,13 @@ python -m esptool --port COM4 --baud 460800 write_flash 0x10000 WLED_16.0.0_ESP3
 Replace COM4 with your port.
 The CheerLights MQTT settings are the same as above; WLED connects to the broker only at boot.
 
-## ESP32: the CheerLights firmware
+## ESP32 and ESP8266: the CheerLights firmware
 
 https://cheerlights.github.io/cheerlights-firmware/ (source: https://github.com/cheerlights/cheerlights-firmware)
 
-Firmware that makes an ESP32, ESP32-S3, C3, C5, C6, or H2 board with LEDs, or a LilyGO T-Display with its screen, show the CheerLights color.
+Firmware that makes an ESP32, ESP32-S3, C3, C5, C6, H2, or ESP8266 board with LEDs, or a LilyGO T-Display with its screen, show the CheerLights color.
 Open the install page in Chrome or Edge on a computer, plug the board in by USB, and click Install firmware; the page helps find the LED pin, then you choose Wi-Fi or Bluetooth.
+An ESP8266, such as a Wemos D1 mini, has no Bluetooth and works over Wi-Fi.
 On Wi-Fi, the light gets the color itself.
 On Bluetooth, the CheerLights app for Android passes it the color.
 Home Assistant finds a Wi-Fi CheerLights light on the network.
@@ -98,7 +99,7 @@ https://github.com/cheerlights/cheerlights-pixel-font
 
 For scrolling words on a matrix or a small screen, the CheerLights Pixel Font is a 5 by 7 font with accented letters and symbols such as a heart, a pumpkin, and a string of lights.
 It comes as a C header for Arduino and ESP32 (`dist/c/cheerlights_pixel.h`), a MicroPython module, a BDF font for CircuitPython, a Python package, and TrueType and web fonts.
-Since version 0.9.0, the CheerLights ESP32 firmware scrolls its words in this font.
+Since version 0.9.0, the CheerLights firmware scrolls its words in this font.
 
 ## More examples
 
@@ -115,4 +116,4 @@ https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-profile.m
 A Bluetooth light gets the color from the CheerLights app for Android instead of from Wi-Fi.
 The CheerLights BLE profile, version 1, specifies the GATT service, the color frame, and the brightness, effect, and text characteristics; a light that follows it works with the app.
 Test every format against [`ble-vectors.json`](https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-vectors.json).
-The CheerLights ESP32 firmware is the reference implementation.
+The CheerLights firmware is the reference implementation.

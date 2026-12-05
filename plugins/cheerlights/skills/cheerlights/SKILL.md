@@ -72,7 +72,7 @@ Use the Rust crate, or implement the rule from the [sentence rule guide](referen
 
 ## Pick the hardware path
 
-- No code: [WLED](https://cheerlights.com/first-cheerlights-light-wled/) on an ESP32 board, pointed at the broker, or the [CheerLights ESP32 firmware](https://cheerlights.github.io/cheerlights-firmware/) installed from the browser.
+- No code: [WLED](https://cheerlights.com/first-cheerlights-light-wled/) on an ESP32 board, pointed at the broker, or the [CheerLights firmware](https://cheerlights.github.io/cheerlights-firmware/) installed from the browser.
 - Arduino IDE: the Arduino library on a Wi-Fi board.
 - Rust: the `cheerlights` crate's `no_std` core on an ESP32, ESP32-S3, ESP32-C3, RP2350, or RP2040.
 - MicroPython: a Raspberry Pi Pico W reading ThingSpeak.
@@ -85,5 +85,5 @@ Details for each are in the [lights guide](references/lights.md).
 - [feeds.md](references/feeds.md): every feed, the MQTT topics, setting the color.
 - [libraries.md](references/libraries.md): the official libraries, what each covers, and how to install them.
 - [sentence-rule.md](references/sentence-rule.md): the rule for finding colors in text, and how to test an implementation.
-- [lights.md](references/lights.md): WLED, the ESP32 firmware, Arduino, Rust on a microcontroller, the Pico W, Bluetooth.
+- [lights.md](references/lights.md): WLED, the CheerLights firmware, Arduino, Rust on a microcontroller, the Pico W, Bluetooth.
 - [integrations.md](references/integrations.md): Home Assistant, web widgets, the terminal, Stream Deck, and MCP servers.
