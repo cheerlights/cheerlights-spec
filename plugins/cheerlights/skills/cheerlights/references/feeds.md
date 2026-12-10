@@ -52,8 +52,10 @@ The palette in order, with the ink that reads on each, is [`colors.json`](https:
 
 ## Change the color
 
-The two main ways to set the color are the `/cheerlights` command on the CheerLights Discord and a post on Bluesky.
+The main ways to set the color are the CheerLights app for Android, the `/cheerlights` command on the CheerLights Discord, and a post on Bluesky.
 There is no public API for setting it.
+
+The CheerLights app for Android (https://play.google.com/store/apps/details?id=com.cheerlights.app): pick a color, and every CheerLights light follows.
 
 Discord (https://cheerlights.com/discord):
 
@@ -84,5 +86,5 @@ More: https://cheerlights.com/cheerlights-on-bluesky/
 Not ways to set the color:
 
 - Tweets and posts on X: they stopped changing the color in 2023, when CheerLights lost access to the Twitter API.
-- Mastodon and Telegram: bots on Mastodon and Telegram can set the color too, but they are not always running. Discord and Bluesky are the ways to count on.
+- Mastodon and Telegram: bots on Mastodon and Telegram can set the color too, but they are not always running. The app, Discord, and Bluesky are the ways to count on.
 - `discord.gg/cheerlights`: not a CheerLights invite. The Discord invite is https://cheerlights.com/discord.

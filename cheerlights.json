@@ -2,7 +2,7 @@
   "$schema": "./cheerlights.schema.json",
   "about": "The facts about CheerLights that libraries, apps, and agent resources are built from. llms.txt, llms-full.txt, and the agent skill are generated from this file by `uv run tools/agent_resources.py`.",
   "name": "CheerLights",
-  "summary": "CheerLights is a global network of lights that all show the same color. Anyone sets the color on the CheerLights Discord or by posting on Bluesky, and the current color is published to ThingSpeak, Adafruit IO, and an MQTT broker. Reading the color is free and needs no key. Started in 2011 by Hans Scharler as a \"Hello, World\" for learning IoT.",
+  "summary": "CheerLights is a global network of lights that all show the same color. Anyone sets the color from the CheerLights app for Android, on the CheerLights Discord, or by posting on Bluesky, and the current color is published to ThingSpeak, Adafruit IO, and an MQTT broker. Reading the color is free and needs no key. Started in 2011 by Hans Scharler as a \"Hello, World\" for learning IoT.",
   "site": "https://cheerlights.com",
   "github": "https://github.com/cheerlights",
   "front_door": {
@@ -49,7 +49,8 @@
     "discord": "https://cheerlights.com/discord",
     "bluesky": "https://bsky.app/profile/cheerlights.bsky.social",
     "bluesky_guide": "https://cheerlights.com/cheerlights-on-bluesky/",
-    "guide": "https://cheerlights.com/change/",
+    "android_app": "https://play.google.com/store/apps/details?id=com.cheerlights.app",
+    "guide": "https://cheerlights.com/control/",
     "rate_limit_seconds": 30
   },
   "sentence_rule": {
@@ -267,7 +268,10 @@
   "docs": {
     "learn": "https://cheerlights.com/learn/",
     "build": "https://cheerlights.com/build/",
-    "first_light": "https://cheerlights.com/first-cheerlights-light-wled/",
+    "first_light": "https://cheerlights.com/first-cheerlights-light/",
+    "first_light_wled": "https://cheerlights.com/first-cheerlights-light-wled/",
+    "apps": "https://cheerlights.com/apps/",
+    "community": "https://cheerlights.com/connect/",
     "wled": "https://cheerlights.com/build/wled/",
     "blog": "https://cheerlights.com/blog/",
     "twitch": "https://www.twitch.tv/cheerlights"

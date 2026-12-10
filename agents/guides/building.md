@@ -16,7 +16,7 @@ This guide covers how to build something that follows the color: a light, a scre
 - Times are UTC.
 - Reading is free and needs no account or key.
 - There is no public API for setting the color.
-  People set it with the `/cheerlights` command on the [CheerLights Discord]({{set.discord}}) or a Bluesky post such as `#cheerlights red` (one change per person every {{set.rate_limit_seconds}} seconds).
+  People set it from the [CheerLights app for Android]({{set.android_app}}), with the `/cheerlights` command on the [CheerLights Discord]({{set.discord}}), or with a Bluesky post such as `#cheerlights red` (one change per person every {{set.rate_limit_seconds}} seconds).
   Don't build anything that claims to set it another way.
 
 ## Follow the color over MQTT
@@ -62,7 +62,7 @@ Use the Rust crate, or implement the rule from the [sentence rule guide](sentenc
 
 ## Pick the hardware path
 
-- No code: [WLED]({{docs.first_light}}) on an ESP32 board, pointed at the broker, or the [CheerLights firmware]({{projects.esp32-firmware.url}}) installed from the browser.
+- No code: the [CheerLights firmware]({{projects.esp32-firmware.url}}) installed from the browser (the [first-light guide]({{docs.first_light}}) uses a Waveshare ESP32-S3-Matrix), or [WLED]({{docs.first_light_wled}}) on an ESP32 board, pointed at the broker.
 - Arduino IDE: the Arduino library on a Wi-Fi board.
 - Rust: the `cheerlights` crate's `no_std` core on an ESP32, ESP32-S3, ESP32-C3, RP2350, or RP2040.
 - MicroPython: a Raspberry Pi Pico W reading ThingSpeak.

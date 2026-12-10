@@ -1,6 +1,6 @@
 # CheerLights
 
-> CheerLights is a global network of lights that all show the same color. Anyone sets the color on the CheerLights Discord or by posting on Bluesky, and the current color is published to ThingSpeak, Adafruit IO, and an MQTT broker. Reading the color is free and needs no key. Started in 2011 by Hans Scharler as a "Hello, World" for learning IoT.
+> CheerLights is a global network of lights that all show the same color. Anyone sets the color from the CheerLights app for Android, on the CheerLights Discord, or by posting on Bluesky, and the current color is published to ThingSpeak, Adafruit IO, and an MQTT broker. Reading the color is free and needs no key. Started in 2011 by Hans Scharler as a "Hello, World" for learning IoT.
 
 Every open source CheerLights project is in the CheerLights organization on GitHub, https://github.com/cheerlights.
 Start at [cheerlights.github.io](https://cheerlights.github.io/), the CheerLights page on GitHub, with the live color, every way to build a light or read the color in your code, and each project's current version.
@@ -9,8 +9,9 @@ The current color has two forms: a name (for example `red`) and a HEX value (for
 All feeds below carry the same color at the same time.
 For real-time updates, subscribe over MQTT instead of polling.
 
-The two main ways to set the color are below; bots on Mastodon and Telegram can set it too, but they are not always running. There is no public API for setting it.
+The main ways to set the color are below; bots on Mastodon and Telegram can set it too, but they are not always running. There is no public API for setting it.
 
+- The CheerLights app for Android: pick a color in the [app](https://play.google.com/store/apps/details?id=com.cheerlights.app) on Google Play.
 - Discord: the `/cheerlights` command on the CheerLights Discord.
 - Bluesky: a post that tags `#cheerlights` or mentions `@cheerlights.bsky.social` and names a color, such as `#cheerlights red`. A reply to a post by @cheerlights.bsky.social that is only a color also counts. Several colors in one post are applied in the order written.
 
@@ -57,11 +58,15 @@ The palette in order, with the ink that reads on each: [colors.json](https://raw
 ## Docs
 
 - [Learn about CheerLights](https://cheerlights.com/learn/): the system, every feed, MQTT topics, and how to set the color.
+- [Build Your First CheerLights Light](https://cheerlights.com/first-cheerlights-light/): the CheerLights firmware on a Waveshare ESP32-S3-Matrix, installed from the browser, with no wiring and no code; it gets the color over Wi-Fi, or over Bluetooth from the CheerLights app.
 - [Build Your First CheerLights Light with WLED](https://cheerlights.com/first-cheerlights-light-wled/): an LED strip that follows the CheerLights color, with no code to write.
+- [Change the CheerLights color](https://cheerlights.com/control/): every way to set the color.
 - [Build a CheerLights display](https://cheerlights.com/build/): hardware projects.
 - [CheerLights + WLED](https://cheerlights.com/build/wled/): WLED setup.
 - [CheerLights Discord](https://cheerlights.com/discord): where the color is set with `/cheerlights`.
 - [CheerLights on Bluesky](https://cheerlights.com/cheerlights-on-bluesky/): setting the color with a Bluesky post. Account: [@cheerlights.bsky.social](https://bsky.app/profile/cheerlights.bsky.social).
+- [CheerLights apps](https://cheerlights.com/apps/): the CheerLights app for Android.
+- [CheerLights community](https://cheerlights.com/connect/): Discord, GitHub, the livestream, and new posts by email.
 
 ## Code
 

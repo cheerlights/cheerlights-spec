@@ -97,11 +97,12 @@
     "set": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["discord", "bluesky", "bluesky_guide", "guide", "rate_limit_seconds"],
+      "required": ["discord", "bluesky", "bluesky_guide", "android_app", "guide", "rate_limit_seconds"],
       "properties": {
         "discord": { "$ref": "#/$defs/url" },
         "bluesky": { "$ref": "#/$defs/url" },
         "bluesky_guide": { "$ref": "#/$defs/url" },
+        "android_app": { "$ref": "#/$defs/url" },
         "guide": { "$ref": "#/$defs/url" },
         "rate_limit_seconds": { "type": "integer" }
       }

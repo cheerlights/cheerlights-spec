@@ -9,8 +9,9 @@ The current color has two forms: a name (for example `red`) and a HEX value (for
 All feeds below carry the same color at the same time.
 For real-time updates, subscribe over MQTT instead of polling.
 
-The two main ways to set the color are below; bots on Mastodon and Telegram can set it too, but they are not always running. There is no public API for setting it.
+The main ways to set the color are below; bots on Mastodon and Telegram can set it too, but they are not always running. There is no public API for setting it.
 
+- The CheerLights app for Android: pick a color in the [app]({{set.android_app}}) on Google Play.
 - Discord: the `/cheerlights` command on the CheerLights Discord.
 - Bluesky: a post that tags `#cheerlights` or mentions `@cheerlights.bsky.social` and names a color, such as `#cheerlights red`. A reply to a post by @cheerlights.bsky.social that is only a color also counts. Several colors in one post are applied in the order written.
 
@@ -51,11 +52,15 @@ The palette in order, with the ink that reads on each: [colors.json]({{spec_raw}
 ## Docs
 
 - [Learn about CheerLights]({{docs.learn}}): the system, every feed, MQTT topics, and how to set the color.
-- [Build Your First CheerLights Light with WLED]({{docs.first_light}}): an LED strip that follows the CheerLights color, with no code to write.
+- [Build Your First CheerLights Light]({{docs.first_light}}): the CheerLights firmware on a Waveshare ESP32-S3-Matrix, installed from the browser, with no wiring and no code; it gets the color over Wi-Fi, or over Bluetooth from the CheerLights app.
+- [Build Your First CheerLights Light with WLED]({{docs.first_light_wled}}): an LED strip that follows the CheerLights color, with no code to write.
+- [Change the CheerLights color]({{set.guide}}): every way to set the color.
 - [Build a CheerLights display]({{docs.build}}): hardware projects.
 - [CheerLights + WLED]({{docs.wled}}): WLED setup.
 - [CheerLights Discord]({{set.discord}}): where the color is set with `/cheerlights`.
 - [CheerLights on Bluesky]({{set.bluesky_guide}}): setting the color with a Bluesky post. Account: [@cheerlights.bsky.social]({{set.bluesky}}).
+- [CheerLights apps]({{docs.apps}}): the CheerLights app for Android.
+- [CheerLights community]({{docs.community}}): Discord, GitHub, the livestream, and new posts by email.
 
 ## Code
 

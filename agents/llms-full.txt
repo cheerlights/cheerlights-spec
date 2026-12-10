@@ -1,6 +1,6 @@
 # CheerLights
 
-> CheerLights is a global network of lights that all show the same color. Anyone sets the color on the CheerLights Discord or by posting on Bluesky, and the current color is published to ThingSpeak, Adafruit IO, and an MQTT broker. Reading the color is free and needs no key. Started in 2011 by Hans Scharler as a "Hello, World" for learning IoT.
+> CheerLights is a global network of lights that all show the same color. Anyone sets the color from the CheerLights app for Android, on the CheerLights Discord, or by posting on Bluesky, and the current color is published to ThingSpeak, Adafruit IO, and an MQTT broker. Reading the color is free and needs no key. Started in 2011 by Hans Scharler as a "Hello, World" for learning IoT.
 
 This file is the long form of https://cheerlights.com/llms.txt: how CheerLights works, every feed, how the color is set, how to build with it, and every guide, as plain text.
 The short form, with links only, is https://cheerlights.com/llms.txt.
@@ -71,8 +71,10 @@ The palette in order, with the ink that reads on each, is [`colors.json`](https:
 
 ### Change the color
 
-The two main ways to set the color are the `/cheerlights` command on the CheerLights Discord and a post on Bluesky.
+The main ways to set the color are the CheerLights app for Android, the `/cheerlights` command on the CheerLights Discord, and a post on Bluesky.
 There is no public API for setting it.
+
+The CheerLights app for Android (https://play.google.com/store/apps/details?id=com.cheerlights.app): pick a color, and every CheerLights light follows.
 
 Discord (https://cheerlights.com/discord):
 
@@ -103,7 +105,7 @@ More: https://cheerlights.com/cheerlights-on-bluesky/
 Not ways to set the color:
 
 - Tweets and posts on X: they stopped changing the color in 2023, when CheerLights lost access to the Twitter API.
-- Mastodon and Telegram: bots on Mastodon and Telegram can set the color too, but they are not always running. Discord and Bluesky are the ways to count on.
+- Mastodon and Telegram: bots on Mastodon and Telegram can set the color too, but they are not always running. The app, Discord, and Bluesky are the ways to count on.
 - `discord.gg/cheerlights`: not a CheerLights invite. The Discord invite is https://cheerlights.com/discord.
 
 ## Building with CheerLights
@@ -124,7 +126,7 @@ This guide covers how to build something that follows the color: a light, a scre
 - Times are UTC.
 - Reading is free and needs no account or key.
 - There is no public API for setting the color.
-  People set it with the `/cheerlights` command on the [CheerLights Discord](https://cheerlights.com/discord) or a Bluesky post such as `#cheerlights red` (one change per person every 30 seconds).
+  People set it from the [CheerLights app for Android](https://play.google.com/store/apps/details?id=com.cheerlights.app), with the `/cheerlights` command on the [CheerLights Discord](https://cheerlights.com/discord), or with a Bluesky post such as `#cheerlights red` (one change per person every 30 seconds).
   Don't build anything that claims to set it another way.
 
 ### Follow the color over MQTT
@@ -175,7 +177,7 @@ Use the Rust crate, or implement the rule from the [sentence rule guide](https:/
 
 ### Pick the hardware path
 
-- No code: [WLED](https://cheerlights.com/first-cheerlights-light-wled/) on an ESP32 board, pointed at the broker, or the [CheerLights firmware](https://cheerlights.github.io/cheerlights-firmware/) installed from the browser.
+- No code: the [CheerLights firmware](https://cheerlights.github.io/cheerlights-firmware/) installed from the browser (the [first-light guide](https://cheerlights.com/first-cheerlights-light/) uses a Waveshare ESP32-S3-Matrix), or [WLED](https://cheerlights.com/first-cheerlights-light-wled/) on an ESP32 board, pointed at the broker.
 - Arduino IDE: the Arduino library on a Wi-Fi board.
 - Rust: the `cheerlights` crate's `no_std` core on an ESP32, ESP32-S3, ESP32-C3, RP2350, or RP2040.
 - MicroPython: a Raspberry Pi Pico W reading ThingSpeak.
@@ -412,6 +414,19 @@ The hosted MCP server's `find_colors_in_text` tool applies the same rule.
 Any board that can read one of the feeds can follow the color.
 The paths below are grouped by what you have.
 
+### No wiring, no code: Build Your First CheerLights Light
+
+https://cheerlights.com/first-cheerlights-light/
+
+A Waveshare ESP32-S3-Matrix (an ESP32-S3 board with an 8 by 8 grid of 64 LEDs) running the CheerLights firmware, installed from the browser.
+
+You need: the board; a USB-C cable that carries data; a computer with Chrome or Edge; for a Bluetooth light, an Android phone with the CheerLights app (https://play.google.com/store/apps/details?id=com.cheerlights.app).
+
+1. Open the install page (https://cheerlights.github.io/cheerlights-firmware/) in Chrome or Edge, plug the board in, click Install firmware, and choose its port. If the board does not show up, hold its BOOT button while plugging it in.
+2. Under Connect to the board, click Connect. Choose how it gets the color: by itself over Wi-Fi, or from a phone over Bluetooth. Pick Waveshare ESP32-S3-Matrix from the boards, then click Set up this board.
+3. For Wi-Fi, pick the network and add its password; the board lights up in the current color when it joins.
+4. In the CheerLights app, open Devices. A Wi-Fi light on the same network shows up by itself. For a Bluetooth light, tap Add a Bluetooth light, then Find a light, and pick the one named `CL-` and four letters and numbers.
+
 ### WLED, no code: Build Your First CheerLights Light with WLED
 
 https://cheerlights.com/first-cheerlights-light-wled/
@@ -597,7 +612,7 @@ A plugin that shows and animates the current color on Stream Deck keys.
 
 - Build page, every guide: https://cheerlights.com/build/
 - Learn page, the API reference: https://cheerlights.com/learn/
-- Change the color: https://cheerlights.com/change/
+- Change the color: https://cheerlights.com/control/
 - The spec and the facts this file is built from: https://github.com/cheerlights/cheerlights-spec
 - Live stream on Twitch: https://www.twitch.tv/cheerlights
 - Blog, projects and news: https://cheerlights.com/blog/

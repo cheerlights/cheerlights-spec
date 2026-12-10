@@ -3,9 +3,22 @@
 Any board that can read one of the feeds can follow the color.
 The paths below are grouped by what you have.
 
-## WLED, no code: Build Your First CheerLights Light with WLED
+## No wiring, no code: Build Your First CheerLights Light
 
 {{docs.first_light}}
+
+A Waveshare ESP32-S3-Matrix (an ESP32-S3 board with an 8 by 8 grid of 64 LEDs) running the CheerLights firmware, installed from the browser.
+
+You need: the board; a USB-C cable that carries data; a computer with Chrome or Edge; for a Bluetooth light, an Android phone with the CheerLights app ({{set.android_app}}).
+
+1. Open the install page ({{projects.esp32-firmware.url}}) in Chrome or Edge, plug the board in, click Install firmware, and choose its port. If the board does not show up, hold its BOOT button while plugging it in.
+2. Under Connect to the board, click Connect. Choose how it gets the color: by itself over Wi-Fi, or from a phone over Bluetooth. Pick Waveshare ESP32-S3-Matrix from the boards, then click Set up this board.
+3. For Wi-Fi, pick the network and add its password; the board lights up in the current color when it joins.
+4. In the CheerLights app, open Devices. A Wi-Fi light on the same network shows up by itself. For a Bluetooth light, tap Add a Bluetooth light, then Find a light, and pick the one named `CL-` and four letters and numbers.
+
+## WLED, no code: Build Your First CheerLights Light with WLED
+
+{{docs.first_light_wled}}
 
 An LED strip that shows the CheerLights color, made by putting WLED (firmware that drives LED strips) on a small ESP32 board and pointing it at the CheerLights MQTT broker.
 Tested with WLED v16.0.0 on a GLEDOPTO WLED ESP32 Mini, an ESP32-C3 controller; other ESP32 boards were not tested with this guide.
