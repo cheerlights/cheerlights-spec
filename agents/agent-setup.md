@@ -35,7 +35,8 @@ npx -y skills add cheerlights/cheerlights-spec --skill '*' --yes
 Then register the MCP server in your agent's MCP configuration. It is a streamable HTTP server with no authentication.
 
 - Codex: `codex mcp add cheerlights --url https://cheerlights.com/mcp`
-- Cursor (`.cursor/mcp.json`) and GitHub Copilot (`.vscode/mcp.json`), under `"mcpServers"`: `"cheerlights": { "url": "https://cheerlights.com/mcp" }`
+- Cursor (`.cursor/mcp.json`), under `"mcpServers"`: `"cheerlights": { "url": "https://cheerlights.com/mcp" }`
+- VS Code with GitHub Copilot (`.vscode/mcp.json`), under `"servers"`: `"cheerlights": { "type": "http", "url": "https://cheerlights.com/mcp" }`
 - Claude Desktop and claude.ai: add a custom connector with the URL `https://cheerlights.com/mcp`.
 
 If you cannot install anything, read `https://cheerlights.com/llms.txt`, which has the same facts in one page.
