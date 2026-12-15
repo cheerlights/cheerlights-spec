@@ -92,18 +92,29 @@ The board brings its own Wi-Fi and its own HTTP or MQTT client; the crate parses
 
 ## Raspberry Pi Pico W and MicroPython
 
-https://cheerlights.com/cheerlights-raspberry-pi-pico-w-micropython/ (code: https://github.com/cheerlights/raspberry-pi-pico-w)
+https://cheerlights.com/cheerlights-raspberry-pi-pico-w-micropython/
 
-A Pico W running MicroPython, programmed from Thonny, that reads the CheerLights color from ThingSpeak and lights a Pimoroni Galactic Unicorn.
-Hold BOOTSEL while plugging the Pico W in, and copy the MicroPython UF2 file that fits your setup: a bare Pico W, or one on a display such as the Galactic Unicorn (the guide links Pimoroni's UF2 files). Then save `WIFI_CONFIG.py` with your 2.4 GHz network, plus `network_manager.py`, on the Pico:
+A Pico W or Pico 2 W running MicroPython with a strip of WS2812 (NeoPixel) LEDs on GP0.
+The guide's one-file program, `main.py`, joins Wi-Fi, subscribes to `cheerlightsRGB` on `{{read.mqtt.host}}`, and fades the strip to each new color.
+It speaks MQTT itself and needs nothing beyond the MicroPython firmware.
+It pings the broker every 30 seconds; after 75 seconds of silence or a dropped connection it reconnects, waiting longer after each failure, up to 2 minutes.
+Tested 2026-12-11 on a Pimoroni Plasma Stick 2040 W (the same RP2040 and Wi-Fi chip as the Pico W), and on the Pico W in a Galactic Unicorn with the program changed to draw on the board's own LEDs.
+On the Unicorn the grid showed the current color; a live color change was not seen there.
+Both boards reconnected by themselves after the Wi-Fi was cut.
 
-```
-SSID = "change"
-PSK = "change"
-COUNTRY = "US"
-```
+1. Hold BOOTSEL while plugging the Pico in, and copy the MicroPython `.uf2` for the board (micropython.org/download/RPI_PICO_W or RPI_PICO2_W) onto the drive that appears (`RPI-RP2` on a Pico W, `RP2350` on a Pico 2 W).
+2. Wire the strip: 5V to VBUS (pin 40), GND to GND (pin 38), DIN to GP0 (pin 1). Ten LEDs at the program's 30% brightness run from USB power; a longer strip needs its own 5 V supply, with its ground connected to the Pico's GND.
+3. Set `WIFI_NAME`, `WIFI_PASSWORD`, and `LED_COUNT` at the top of `main.py` (2.4 GHz Wi-Fi only, without a sign-in page).
+4. Run it with `uvx mpremote run main.py`, which runs it without saving it on the Pico. To keep it, copy it with `uvx mpremote cp main.py :main.py` and restart with `uvx mpremote reset`; MicroPython runs `main.py` at every start.
 
-`network_test.py` checks the connection and prints the latest CheerLights HEX value; `cheerlights_galactic_unicorn_basic.py` lights the display.
+Colors wrong (red shows as green): the strip takes RGB order; add `strip.ORDER = (0, 1, 2, 3)` after the line that starts with `strip =`.
+`Connection lost` every few seconds: the Pico has Wi-Fi but cannot reach `{{read.mqtt.host}}` on port `{{read.mqtt.port}}`; a network that blocks that port does not work.
+
+Two Pimoroni boards have a ready-made program and need no wiring or code:
+
+- [{{projects.unicorn.name}}]({{projects.unicorn.repo}}): `uvx cheerlights-unicorn` sets up a Galactic Unicorn with sixteen animated scenes.
+- [{{projects.plasma.name}}]({{projects.plasma.repo}}): `uvx cheerlights-plasma` sets up a Plasma Stick 2040 W or Plasma 2350 W and its LED string.
+
 For Halloween, a glowing skull with Pimoroni's Wireless Plasma Kit (a Pico W on board): https://cheerlights.com/make-your-own-cheerlights-display-for-halloween-fearlights/
 
 ## Text on an LED matrix

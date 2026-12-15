@@ -159,7 +159,7 @@
       "name": "Home Assistant integration",
       "repo": "https://github.com/cheerlights/cheerlights-home-assistant",
       "registry": { "kind": "github-release", "package": "cheerlights/cheerlights-home-assistant", "url": "https://github.com/cheerlights/cheerlights-home-assistant/releases/latest" },
-      "version": "0.3.1",
+      "version": "0.3.2",
       "url": "https://cheerlights.com/cheerlights-home-assistant/",
       "about": "the color as a sensor, a Follow switch for your lights, and CheerLights firmware lights as devices"
     },
@@ -168,7 +168,7 @@
       "name": "MCP server",
       "repo": "https://github.com/cheerlights/cheerlights-mcp",
       "registry": { "kind": "pypi", "package": "cheerlights-mcp", "url": "https://pypi.org/project/cheerlights-mcp/" },
-      "version": "3.0.0",
+      "version": "3.1.0",
       "url": "https://pypi.org/project/cheerlights-mcp/",
       "about": "the code behind `uvx cheerlights-mcp`, with the full tool reference"
     },
@@ -197,7 +197,7 @@
       "name": "CheerLights Pixel Font",
       "repo": "https://github.com/cheerlights/cheerlights-pixel-font",
       "registry": { "kind": "pypi", "package": "cheerlights-pixel-font", "url": "https://pypi.org/project/cheerlights-pixel-font/" },
-      "version": "1.0.0",
+      "version": "1.2.0",
       "url": "https://github.com/cheerlights/cheerlights-pixel-font",
       "about": "a 5 by 7 pixel font for LED matrices, small screens, and terminals, as a C header for Arduino and ESP32, a MicroPython module, a BDF font for CircuitPython, a Python package (`pip install cheerlights-pixel-font`), and TrueType and web fonts"
     },
@@ -206,9 +206,25 @@
       "name": "CheerLights for Pimoroni Plasma",
       "repo": "https://github.com/cheerlights/cheerlights-plasma",
       "registry": { "kind": "pypi", "package": "cheerlights-plasma", "url": "https://pypi.org/project/cheerlights-plasma/" },
-      "version": "0.1.1",
+      "version": "0.1.4",
       "url": "https://cheerlights.com/cheerlights-plasma-stick/",
       "about": "a guided terminal setup (`uvx cheerlights-plasma`) that turns a Pimoroni Plasma Stick 2040 W or Plasma 2350 W and its LED string into a CheerLights light"
+    },
+    {
+      "id": "unicorn",
+      "name": "CheerLights for the Galactic Unicorn",
+      "repo": "https://github.com/cheerlights/cheerlights-unicorn",
+      "registry": { "kind": "pypi", "package": "cheerlights-unicorn", "url": "https://pypi.org/project/cheerlights-unicorn/" },
+      "version": "0.1.2",
+      "url": "https://cheerlights.com/cheerlights-unicorn/",
+      "about": "a guided terminal setup (`uvx cheerlights-unicorn`) that turns a Pimoroni Galactic Unicorn (a Raspberry Pi Pico W with a 53 by 11 RGB LED matrix) into an animated CheerLights display with sixteen scenes"
+    },
+    {
+      "id": "install",
+      "name": "CheerLights install page",
+      "repo": "https://github.com/cheerlights/cheerlights-install",
+      "url": "https://install.cheerlights.com/",
+      "about": "pick a device to get the one step that sets it up for CheerLights: ESP32 and ESP8266 boards, the Galactic Unicorn and Plasma Stick, WLED, Home Assistant, the Stream Deck, the Android app, a terminal, an AI assistant, or a web page"
     },
     {
       "id": "wled-esp32-c3",

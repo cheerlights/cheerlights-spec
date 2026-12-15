@@ -75,7 +75,7 @@ Use the Rust crate, or implement the rule from the [sentence rule guide](referen
 - No code: the [CheerLights firmware](https://cheerlights.github.io/cheerlights-firmware/) installed from the browser (the [first-light guide](https://cheerlights.com/first-cheerlights-light/) uses a Waveshare ESP32-S3-Matrix), or [WLED](https://cheerlights.com/first-cheerlights-light-wled/) on an ESP32 board, pointed at the broker.
 - Arduino IDE: the Arduino library on a Wi-Fi board.
 - Rust: the `cheerlights` crate's `no_std` core on an ESP32, ESP32-S3, ESP32-C3, RP2350, or RP2040.
-- MicroPython: a Raspberry Pi Pico W reading ThingSpeak.
+- MicroPython: a Raspberry Pi Pico W or Pico 2 W with a WS2812 strip, listening to the broker; or a Pimoroni Galactic Unicorn or Plasma Stick, set up from a terminal with no code.
 - Bluetooth: a light for the CheerLights Android app follows the [CheerLights BLE profile](https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-profile.md), version 1, and its [test vectors](https://github.com/cheerlights/cheerlights-firmware/blob/main/docs/ble-vectors.json).
 
 Details for each are in the [lights guide](references/lights.md).
