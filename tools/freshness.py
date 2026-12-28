@@ -154,9 +154,23 @@ def mcp(method, params, name=None):
     if name:
         headers["Mcp-Name"] = name
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": {**params, "_meta": meta}}).encode()
-    time.sleep(0.6)  # cheerlights.com allows 20 /mcp requests per 10 seconds
-    s, text, _ = get(FACTS["agents"]["mcp"]["url"], headers, body)
-    return json.loads(text).get("result") if s == 200 else None
+    what = " ".join(str(p) for p in (method, name, params.get("arguments")) if p)
+    for attempt in (1, 2):
+        time.sleep(0.6)  # cheerlights.com allows 20 /mcp requests per 10 seconds
+        s, text, h = get(FACTS["agents"]["mcp"]["url"], headers, body)
+        if s == 200:
+            try:
+                reply = json.loads(text)
+            except ValueError:
+                reply = {}
+            if "result" in reply:
+                return reply["result"]
+        # one retry covers a dropped connection or a rate-limit answer; a second failure is reported
+        print(f"note mcp: {what}: attempt {attempt} answered {s}: {text[:200]!r}")
+        if attempt == 1:
+            wait = (h or {}).get("Retry-After", "")
+            time.sleep(min(int(wait), 30) if wait.isdigit() else 5)
+    return None
 
 
 def check_mcp():
